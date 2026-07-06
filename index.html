@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J-DANIEL | Soluções Tecnológicas e Assistência Especializada</title>
+    
+    <!-- Iconografia e Fontes de Alta Qualidade -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <style>
+        :root {
+            --azul-mar: #0A2540;
+            --azul-claro: #639fab;
+            --vermelho-mar: #D9383A;
+            --vermelho-hover: #B82325;
+            --bg-site: #F8FAFC;
+            --card-light: #FFFFFF;
+            --texto-escuro: #1E293B;
+            --texto-claro: #F1F5F9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-site);
+            color: var(--texto-escuro);
+            overflow-x: hidden;
+        }
+
+        /* BARRA SUPERIOR E COMPONENTES DO MENU */
+        header {
+            background-color: var(--azul-mar);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            border-bottom: 3px solid var(--vermelho-mar);
+        }
+
+        .logo-text {
+            color: var(--texto-claro);
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            color: var(--vermelho-mar);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--texto-claro);
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--vermelho-mar);
+        }
+
+        /* Dropdown Moderno Corrigido */
+        .dropdown {
+            position: relative;
+        }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--azul-mar);
+            min-width: 260px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-radius: 6px;
+            padding: 10px 0;
+            border-top: 2px solid var(--vermelho-mar);
+            list-style: none !important;
+            margin: 0;
+        }
+
+        .dropdown:hover .submenu {
+            display: block !important;
+        }
+
+        .submenu li {
+            width: 100%;
+            list-style: none !important;
+            padding: 0;
+            margin: 0;
+        }
+
+        .submenu a {
+            color: var(--texto-claro);
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .submenu a:hover {
+            background-color: rgba(217, 56, 58, 0.1);
+            color: var(--vermelho-mar);
+            padding-left: 25px;
+        }
+
+        .area-restrita {
+            background-color: var(--vermelho-mar);
+            color: var(--texto-claro);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(217, 56, 58, 0.3);
+        }
+
+        .area-restrita:hover {
+            background-color: var(--vermelho-hover);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 28px;
+            color: var(--texto-claro);
+            cursor: pointer;
+        }
+
+        /* IMPACT HERO BANNER */
+        .hero {
+            background: linear-gradient(135deg, rgba(10, 37, 64, 0.95) 40%, rgba(10, 37, 64, 0.4)), 
+                        url('https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            padding: 0 6%;
+            color: var(--texto-claro);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            background-color: rgba(217, 56, 58, 0.2);
+            border-left: 4px solid var(--vermelho-mar);
+            padding: 6px 15px;
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 20px;
+            min-height: 8.4rem; /* Garante estabilidade vertical enquanto digita */
+        }
+
+        .hero h1 span {
+            color: var(--vermelho-mar);
+        }
+
+        /* Cursor piscante do efeito typewriter */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: var(--vermelho-mar);
+            margin-left: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            color: #CBD5E1;
+            line-height: 1.6;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--vermelho-mar);
+            color: var(--texto-claro);
+            padding: 15px 35px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--vermelho-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--texto-claro);
+            color: var(--texto-claro);
+            padding: 13px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--texto-claro);
+            color: var(--azul-mar);
+        }
+
+        /* SEÇÃO DE BENEFÍCIOS (MUNDO EMPRESARIAL) */
+        .benefits {
+            padding: 100px 6% 60px;
+            background-color: var(--card-light);
+        }
+
+        .section-headline {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .section-headline span {
+            color: var(--vermelho-mar);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+        }
+
+        .section-headline h2 {
+            font-size: 2.5rem;
+            color: var(--azul-mar);
+            margin-top: 10px;
+            font-weight: 800;
+        }
+
+        .grid-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .benefit-card {
+            background: var(--bg-site);
+            padding: 40px 30px;
+            border-radius: 8px;
+            border-top: 4px solid var(--azul-mar);
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--vermelho-mar);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .benefit-icon {
+            font-size: 45px;
+            color: var(--vermelho-mar);
+            margin-bottom: 20px;
+        }
+
+        .benefit-card h3 {
+            color: var(--azul-mar);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .benefit-card p {
+            color: #64748B;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* REPARAÇÃO E MANUTENÇÃO (SWIPER DINÂMICO) */
+        .services-section {
+            padding: 80px 6%;
+        }
+
+        .swiper-container-wrapper {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .swiper-slide {
+            width: 360px;
+            background: var(--card-light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #E2E8F0;
+        }
+
+        .service-img-wrapper {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .service-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .swiper-slide:hover .service-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .service-tag {
+            position: absolute;
+            bottom: 15px; left: 15px;
+            background-color: var(--vermelho-mar);
+            color: var(--texto-claro);
+            padding: 5px 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 4px;
+        }
+
+        .service-info-box {
+            padding: 30px;
+        }
+
+        .service-info-box h3 {
+            color: var(--azul-mar);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .service-bullet {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        .service-bullet i {
+            color: var(--vermelho-mar);
+        }
+
+        /* SEÇÃO DE COMPRA E VENDA (PRODUTOS DO PANFLETO) */
+        .products-section {
+            padding: 100px 6%;
+            background-color: var(--azul-mar);
+            color: var(--texto-claro);
+        }
+
+        .products-section .section-headline h2 {
+            color: var(--texto-claro);
+        }
+
+        .grid-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            background-color: rgba(255, 255, 255, 0.07);
+            border-color: var(--vermelho-mar);
+            transform: translateY(-5px);
+        }
+
+        .product-card i {
+            font-size: 35px;
+            color: var(--vermelho-mar);
+            margin-bottom: 20px;
+        }
+
+        .product-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .product-list {
+            list-style: none;
+        }
+
+        .product-list li {
+            font-size: 0.9rem;
+            color: #94A3B8;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-list li::before {
+            content: "▪";
+            color: var(--vermelho-mar);
+        }
+
+        /* DIAGNÓSTICOS E DICAS (NOVA SEÇÃO CORPORATIVA) */
+        .insights-section {
+            padding: 100px 6%;
+            background-color: var(--card-light);
+        }
+
+        .grid-insights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .insights-content h2 {
+            font-size: 2.3rem;
+            color: var(--azul-mar);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .insights-content p {
+            color: #55657E;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .insight-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .insight-number {
+            background: rgba(217, 56, 58, 0.1);
+            color: var(--vermelho-mar);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .insight-text h4 {
+            color: var(--azul-mar);
+            margin-bottom: 5px;
+        }
+
+        .insight-text p {
+            font-size: 0.9rem;
+            color: #64748B;
+        }
+
+        .insights-img img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(10,37,64,0.15);
+        }
+
+        /* ======================================================== */
+        /* SECÇÃO "O QUE DIZEM SOBRE NÓS" (TESTEMUNHOS DINÂMICOS)  */
+        /* ======================================================== */
+        .testimonials-section {
+            padding: 80px 6%;
+            background-color: var(--azul-mar);
+            color: var(--texto-claro);
+            overflow: hidden;
+        }
+
+        .testimonials-section .section-headline h2 {
+            color: var(--texto-claro);
+        }
+
+        .testimonials-window {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            height: 260px;
+            display: flex;
+            align-items: center;
+        }
+
+        .testimonials-track {
+            display: flex;
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+        }
+
+        .testimonial-card {
+            min-width: 100%;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px 40px;
+            position: absolute;
+            top: 0;
+            left: 100%; /* Inicia fora da tela à direita */
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Classes para controlo da animação Direita -> Esquerda */
+        .testimonial-card.active {
+            left: 0;
+            transform: translateX(0);
+        }
+
+        .testimonial-card.exit {
+            left: 0;
+            transform: translateX(-100%);
+        }
+
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--vermelho-mar);
+            margin-bottom: 15px;
+            background-color: var(--card-light);
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #CBD5E1;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            max-width: 650px;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--vermelho-mar);
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* FORMULÁRIO DE CONTACTO E MAPA */
+        .contact-section {
+            padding: 100px 6%;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            background: var(--card-light);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+        }
+
+        .contact-form h3 {
+            font-size: 1.8rem;
+            color: var(--azul-mar);
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            background-color: var(--bg-site);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--azul-mar);
+            background-color: #fff;
+        }
+
+        .contact-form textarea {
+            height: 140px;
+            resize: none;
+            margin-bottom: 20px;
+        }
+
+        .btn-submit {
+            background-color: var(--azul-mar);
+            color: var(--texto-claro);
+            border: none;
+            padding: 16px 30px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #0d2e50;
+        }
+
+        .info-sidebar {
+            background-color: var(--azul-mar);
+            color: var(--texto-claro);
+            padding: 40px 30px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .sidebar-item {
+            display: flex;
+            gap: 15px;
+        }
+
+        .sidebar-item i {
+            font-size: 22px;
+            color: var(--vermelho-mar);
+            margin-top: 3px;
+        }
+
+        .sidebar-item h4 {
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .sidebar-item p, .sidebar-item a {
+            color: #94A3B8;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .map-wrapper {
+            margin-top: 40px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 380px;
+            border: none;
+        }
+
+        /* MODAL DE LOGIN CORPORATIVO / ÁREA RESTRITA */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 37, 64, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px; right: 20px;
+            font-size: 28px; border: none; background: transparent; cursor: pointer;
+            color: #64748B;
+        }
+
+        /* Estilos do painel interno do Admin */
+        .admin-dashboard-panel {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .admin-input-group {
+            margin-bottom: 15px;
+        }
+
+        .admin-input-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--azul-mar);
+        }
+
+        .admin-input-group input, .admin-input-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #CBD5E1;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .admin-testimonial-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: var(--bg-site);
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            border-left: 3px solid var(--vermelho-mar);
+        }
+
+        .btn-delete-testimonial {
+            background: var(--vermelho-mar);
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .btn-delete-testimonial:hover {
+            background: var(--vermelho-hover);
+        }
+
+        /* RODAPÉ DO SITE */
+        footer {
+            background-color: #07192B;
+            color: var(--texto-claro);
+            padding: 60px 6% 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-col h3 {
+            color: var(--texto-claro);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 35px; height: 2px;
+            background-color: var(--vermelho-mar);
+        }
+
+        .footer-col p {
+            color: #94A3B8;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* Estilo dos ícones de Redes Sociais no rodapé */
+        .social-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background-color: var(--azul-mar);
+            color: var(--texto-claro);
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-icon:hover {
+            background-color: var(--azul-claro);
+            transform: translateY(-2px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--vermelho-mar);
+        }
+
+        /* Estilo da caixa de subscrição */
+        .newsletter-box {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .newsletter-box input[type="email"] {
+            padding: 10px 14px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 0.85rem;
+            outline: none;
+            width: 100%;
+        }
+
+        .newsletter-box input[type="email"]::placeholder {
+            color: #64748B;
+        }
+
+        .newsletter-box button {
+            padding: 10px;
+            background-color: var(--azul-mar);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-box button:hover {
+            background-color: var(--azul-claro);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            color: #64748B;
+            font-size: 0.85rem;
+        }
+
+        #backToTop {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--vermelho-mar); color: white;
+            width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;
+            border-radius: 6px; cursor: pointer; z-index: 999; display: none;
+            box-shadow: 0 4px 15px rgba(217, 56, 58, 0.4);
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 992px) {
+            .nav-menu { display: none; }
+            .mobile-menu { display: block; }
+            .hero h1 { font-size: 2.6rem; }
+            .grid-insights { grid-template-columns: 1fr; }
+            .contact-container { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 576px) {
+            .form-row { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Estilo dos Títulos Centralizados Diminuídos */
+        .section-title-centered {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+        .section-title-centered h2 {
+            font-size: 1.5rem; 
+            font-weight: 800;
+            color: var(--azul-mar);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title-centered h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px; 
+            height: 3px; 
+            background-color: var(--vermelho-mar);
+            border-radius: 2px;
+        }
+
+        /* ESTILOS DA SECÇÃO DE PARCEIROS AJUSTADOS */
+        .partners-section {
+            padding: 40px 6%; 
+            position: relative;
+            background: transparent; 
+            margin-top: -60px; 
+            z-index: 10;
+        }
+
+        .partners-3d-plate {
+            background: #F0F4F8; 
+            padding: 40px 30px; 
+            border-radius: 12px; 
+            position: relative; 
+            box-shadow: 
+                0 15px 30px rgba(10, 37, 64, 0.08), 
+                0 30px 60px rgba(10, 37, 64, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6); 
+            clip-path: polygon(0 2%, 100% 0, 100% 100%, 0 98%); 
+            transform: perspective(1000px) rotateX(0.5deg); 
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 55%;
+            transform: translateY(-50%);
+            background: rgba(10, 37, 64, 0.08);
+            border: none;
+            width: 45px; 
+            height: 45px; 
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--azul-mar);
+            font-size: 1rem;
+            opacity: 0; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 25;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .prev-btn { left: 20px; }
+        .next-btn { right: 20px; }
+
+        .partners-3d-plate:hover .nav-btn { opacity: 0.6; }
+
+        .nav-btn:hover {
+            opacity: 1 !important;
+            background: var(--vermelho-mar);
+            color: white;
+            box-shadow: 0 4px 15px rgba(217, 56, 58, 0.3);
+        }
+
+        .partners-carousel-container {
+            position: relative;
+            height: 180px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .partner-item {
+            position: absolute;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.95);
+            transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), 
+                        transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), 
+                        visibility 0.7s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .partner-item.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .partner-logo-wrapper {
+            width: 180px; 
+            height: 90px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.05)); 
+            transition: transform 0.4s ease;
+        }
+
+        .partner-logo-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .partner-item:hover .partner-logo-wrapper {
+            transform: translateY(-5px) scale(1.04);
+        }
+
+        .partner-name {
+            margin-top: 12px;
+            font-size: 1.05rem; 
+            font-weight: 700;
+            color: var(--azul-mar);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* ESTILOS DA SECÇÃO DE FAQ AJUSTADOS */
+        .faq-section {
+            padding: 40px 6%; 
+            position: relative;
+            background: transparent;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            z-index: 10;
+        }
+
+        .faq-3d-plate {
+            background: #F0F4F8; 
+            padding: 40px 30px; 
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(10, 37, 64, 0.08);
+        }
+
+        .faq-container {
+            max-width: 800px; 
+            margin: 25px auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--card-light);
+            border-radius: 6px;
+            box-shadow: 0 3px 10px rgba(10, 37, 64, 0.02);
+            overflow: hidden;
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active {
+            border-left-color: var(--vermelho-mar);
+            box-shadow: 0 8px 16px rgba(10, 37, 64, 0.06);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 18px 22px; 
+            background: none;
+            border: none;
+            outline: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            cursor: pointer;
+            font-size: 1rem; 
+            font-weight: 600;
+            color: var(--azul-mar);
+            transition: color 0.3s ease;
+        }
+
+        .faq-question:hover { color: var(--vermelho-mar); }
+
+        .faq-icon {
+            font-size: 0.9rem;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #94A3B8;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+            color: var(--vermelho-mar);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .faq-answer-content {
+            padding: 0 22px 20px 22px;
+            color: #475569;
+            line-height: 1.6;
+            font-size: 0.92rem;
+        }
+    </style>
+
+    <style id="sitewide-typography-fix">
+        /* ===== PADRONIZAÇÃO GLOBAL DE TIPOGRAFIA E RESPONSIVIDADE (J-DANIEL) ===== */
+        h1 { font-size: clamp(2rem, 4.5vw, 3.2rem) !important; line-height: 1.2 !important; }
+        h2 { font-size: clamp(1.5rem, 3vw, 2.1rem) !important; line-height: 1.3 !important; }
+        h3 { font-size: clamp(1.1rem, 2vw, 1.35rem) !important; line-height: 1.4 !important; }
+        h4 { font-size: 1.05rem !important; }
+        .logo-text { font-size: 1.8rem !important; }
+        .nav-link { font-size: 0.95rem !important; }
+        .area-restrita { font-size: 0.9rem !important; padding: 12px 22px !important; }
+        img { max-width: 100%; height: auto; }
+        @media (max-width: 600px) {
+            h1 { font-size: clamp(1.8rem, 8vw, 2.3rem) !important; }
+            h2 { font-size: clamp(1.35rem, 6vw, 1.7rem) !important; }
+            h3 { font-size: 1.1rem !important; }
+        }
+    </style>
+
+    <style id="site-preloader-style">
+        /* ===== ECRÃ DE ABERTURA / PRÉ-CARREGAMENTO DO SITE ===== */
+        html.is-loading, html.is-loading body { overflow: hidden !important; height: 100%; }
+
+        #site-preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            background: radial-gradient(circle at 50% 30%, #123a5c 0%, var(--azul-mar) 55%, var(--azul-profundo, #07192B) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #site-preloader.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #site-preloader .preloader-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            animation: preloaderPop 0.7s ease;
+        }
+
+        #site-preloader .preloader-logo-text {
+            color: var(--texto-claro);
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        #site-preloader .preloader-logo-text span {
+            color: var(--vermelho-mar);
+        }
+
+        #site-preloader .preloader-tagline {
+            color: #9FB3C8;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        #site-preloader .preloader-bar-track {
+            width: 220px;
+            height: 5px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.12);
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        #site-preloader .preloader-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--vermelho-mar), var(--vermelho-hover));
+            transition: width 0.25s ease-out;
+        }
+
+        #site-preloader .preloader-status {
+            color: #C9D6E3;
+            font-size: 0.8rem;
+            font-weight: 500;
+            min-height: 1.2em;
+        }
+
+        #site-preloader .preloader-status .preloader-percent {
+            color: var(--vermelho-mar);
+            font-weight: 700;
+        }
+
+        @keyframes preloaderPop {
+            0% { opacity: 0; transform: scale(0.85); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            #site-preloader .preloader-logo-text { font-size: 2.2rem; }
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- ECRÃ DE ABERTURA: mostra o logótipo/nome do site e simula a construção da página -->
+    <div id="site-preloader">
+          <img src="paginais/imagens/a4043872-bd51-419c-8455-a47939421bb2-removebg-preview.png" alt="Logotipo" style="height: 220px; width: auto;">
+        <div class="preloader-logo">
+            <div class="preloader-logo-text">J-DAN<span>IEL</span></div>
+            <div class="preloader-tagline">Soluções Tecnológicas</div>
+        </div>
+        <div class="preloader-bar-track">
+            <div class="preloader-bar-fill" id="preloaderBarFill"></div>
+        </div>
+        <div class="preloader-status">A construir o site... <span class="preloader-percent" id="preloaderPercent">0%</span></div>
+    </div>
+
+    <!-- CABEÇALHO DA PÁGINA -->
+    <header>
+      
+        <div class="logo-text">J-DAN<span>IEL</span></div>
+        <div class="mobile-menu" id="barBtn"><i class="fas fa-bars"></i></div>
+        <div class="nav">
+            <ul class="nav-menu" id="menuList">
+                <li><a href="#" class="nav-link">Início</a></li>
+                <li><a href="paginais/sobre.html" class="nav-link">Sobre Nós</a></li>
+                <li class="dropdown">
+                    <a href="#manutencao" class="nav-link">Serviços Técnicos <i class="fas fa-chevron-down" style="font-size:0.7rem"></i></a>
+                    <ul class="submenu">
+                        <li><a href="paginais/impressora.html">Reparação de Impressoras</a></li>
+                        <li><a href="paginais/contadores.html">Contadores de Notas</a></li>
+                        <li><a href="paginais/pontos.html">Pontos Biométricos</a></li>
+                        <li><a href="paginais/C">CCTV </a></li>
+                        <li><a href="paginais/redes.html">Instalação de Rede</a></li>
+                        <li><a href="paginais/ups.html">UPS </a></li>
+                        <li><a href="paginais/tv.html">TV,Monitor e LCD</a></li>
+                    </ul>
+                </li>
+                <li><a href="paginais/vendas.html" class="nav-link">Vendas e Peças</a></li>
+                <li><a href="paginais/contacto.html" class="nav-link">Contactos</a></li>
+            </ul>
+            <a href="#" class="area-restrita" id="openModal">ÁREA RESTRITA</a>
+        </div>
+    </header>
+
+    <!-- BOTÃO FLUTUANTE PARA SUBIR -->
+    <div id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+    <main>
+        <!-- HERO SECTION (EFEITO TYPEWRITER IMPLANTADO) -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-tag">Assistência Técnica de Alta Performance</div>
+                <h1 id="typewriter-title"><span></span><span class="typewriter-cursor"></span></h1>
+                <p>A reparação e manutenção preventiva dos seus equipamentos protegem os seus ativos de TI, garantindo o rendimento económico e operacional que a sua empresa exige.</p>
+                <div class="hero-btns">
+                    <a href="#contacto" class="btn-primary">Solicitar Técnico</a>
+                    <a href="#manutencao" class="btn-secondary">Nossos Serviços</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- BENEFÍCIOS DO VALOR CORPORATIVO -->
+        <section class="benefits" id="sobre">
+            <div class="section-headline">
+                <span>Porquê a Manutenção Preventiva?</span>
+                <h2>Valor Económico para as Organizações</h2>
+            </div>
+            <div class="grid-benefits">
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Eficiência Operacional</h3>
+                    <p>Equipamentos calibrados reduzem drasticamente interrupções inesperadas de trabalho no dia a dia da empresa.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+                    <h3>Retorno Económico</h3>
+                    <p>Prevenir o desgaste prematuro de peças custa até 5 vezes menos que realizar reparações de emergência complexas.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-shield-halved"></i></div>
+                    <h3>Segurança de Dados</h3>
+                    <p>A correta manutenção de redes, storages e pontos biométricos evita vulnerabilidades e perda de informações.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARROSSEL DE SERVIÇOS DO PANFLETO -->
+        <section class="services-section" id="manutencao">
+            <div class="section-headline">
+                <span>Portfólio de Engenharia</span>
+                <h2>Serviços Especializados Disponíveis</h2>
+            </div>
+            
+            <div class="swiper-container-wrapper">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <!-- Impressoras e Copiadoras -->
+                        <div class="swiper-slide">
+                            <div class="service-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=600&auto=format&fit=crop" alt="Impressoras">
+                                <span class="service-tag">Hardware</span>
+                            </div>
+                            <div class="service-info-box">
+                                <h3>Impressoras & Copiadoras</h3>
+                                <div class="service-bullet"><i class="fas fa-check"></i> Reparação mecânica avançada</div>
+                                <div class="service-bullet"><i class="fas fa-check"></i> Troca de películas e rolos</div>
+                                <div class="service-bullet"><i class="fas fa-check"></i> Calibração de Fotocopiadoras</div>
+                            </div>
+                        </div>
+
+                        <!-- Conta Notas e Biometria -->
+                        <div class="swiper-slide">
+                            <div class="service-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=600&auto=format&fit=crop" alt="Sistemas">
+                                <span class="service-tag">Sistemas</span>
+                            </div>
+                            <div class="service-info-box">
+                                <h3>Sistemas de Autenticação</h3>
+                                <div class="service-bullet"><i class="fas fa-check"></i> Calibração de Máquinas Conta Notas</div>
+                                <div class="service-bullet"><i class="fas fa-check"></i> Instalação de Ponto Biométrico</div>
+                                <div class="service-bullet"><i class="fas fa-check"></i> Configurações de Acesso</div>
+                            </div>
+                        </div>
+
+                        <!-- Redes e CCTV -->
+                        <div class="swiper-slide">
+                            <div class="service-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=600&auto=format&fit=crop" alt="Infraestrutura">
+                                <span class="service-tag">Infraestrutura</span>
+                            </div>
+                            <div class="service-info-box">
+                                <h3>Redes, CCTV & Energia</h3>
+                                <div class="service-bullet"><i class="fas fa-check"></i> Instalação de Rede Estruturada</div>
+                                <div class="service-bullet"><i class="fas fa-check"></i> Configuração de Câmaras CCTV</div>
+                                <div class="service-bullet"><i class="fas fa-check"></i> Manutenção de UPS & Monitores LCD</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUTOS PARA VENDA (DO PANFLETO) -->
+        <section class="products-section" id="vendas">
+            <div class="section-headline">
+                <span>Linha de Distribuição</span>
+                <h2>Equipamentos e Consumíveis para Venda</h2>
+            </div>
+            <div class="grid-products">
+                <div class="product-card">
+                    <i class="fas fa-print"></i>
+                    <h3>Equipamentos</h3>
+                    <ul class="product-list">
+                        <li>Impressoras Corporativas</li>
+                        <li>Fotocopiadoras Profissionais</li>
+                        <li>Computadores de Escritório</li>
+                    </ul>
+                </div>
+                <div class="product-card">
+                    <i class="fas fa-box-open"></i>
+                    <h3>Consumíveis</h3>
+                    <ul class="product-list">
+                        <li>Toners de Alta Capacidade</li>
+                        <li>Tinteiros Originais</li>
+                        <li>Papel de Impressão Especial</li>
+                    </ul>
+                </div>
+                <div class="product-card">
+                    <i class="fas fa-gears"></i>
+                    <h3>Peças Técnicas</h3>
+                    <ul class="product-list">
+                        <li>Fusores Originais</li>
+                        <li>Transfer Belts</li>
+                        <li>Kits Completos de Manutenção</li>
+                        <li>Dispositivos de Storage</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAGNÓSTICOS E INSIGHTS -->
+        <section class="insights-section" id="diagnosticos">
+            <div class="grid-insights">
+                <div class="insights-content">
+                    <h2>Como Monitoramos as Infraestruturas Tecnológicas</h2>
+                    <p>Fornecemos planos detalhados para mitigar as falhas nos componentes mais sensíveis do seu ecossistema empresarial.</p>
+                    
+                    <div class="insight-item">
+                        <div class="insight-number">01</div>
+                        <div class="insight-text">
+                            <h4>Monitoramento de Fusores e Belts</h4>
+                            <p>Controle do ciclo de cópias para trocas preditivas de consumíveis internos e cilindros.</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-number">02</div>
+                        <div class="insight-text">
+                            <h4>Estabilidade de UPS & Filtros</h4>
+                            <p>Análise de baterias internas para preservar telas LCD e computadores corporativos contra picos elétricos.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="insights-img">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=800&auto=format&fit=crop" alt="Engenharia de hardware">
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- SECÇÃO "O QUE DIZEM SOBRE NÓS" (TESTEMUNHOS DINÂMICOS)  -->
+        <!-- ======================================================== -->
+        <section class="testimonials-section">
+            <div class="section-headline">
+                <span>Opinião dos Clientes</span>
+                <h2>O que dizem sobre nós</h2>
+            </div>
+            <div class="testimonials-window">
+                <div class="testimonials-track" id="testimonialsTrack">
+                    <!-- Gerado de forma dinâmica por JS para permitir Adicionar/Eliminar -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECÇÃO DE PARCEIROS (DIMINUÍDA) -->
+        <section class="partners-section">
+            <div class="partners-3d-plate">
+                <div class="section-title-centered">
+                    <h2>Nossos Parceiros</h2>
+                </div>
+                
+                <button class="nav-btn prev-btn" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="partners-carousel-container" id="partnersCarouselContainer">
+                    <!-- Gerado dinamicamente via JS (defaultPartners + parceiros adicionados na Área Restrita) -->
+                </div>
+
+                <button class="nav-btn next-btn" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+
+
+
+
+<!-- CÓDIGO DO CORPO DA J-DANIEL -->
+<style>
+    .welcome-section { padding: 40px 6%; }
+    .welcome-card { 
+        background: #0A2540; /* Mantido o tom azul profissional */
+        color: #ffffff; 
+        display: flex; 
+        align-items: center; 
+        border-radius: 25px; 
+        padding: 40px; 
+        gap: 30px; 
+    }
+    .welcome-text { flex: 2; }
+    .welcome-text p { margin-bottom: 15px; line-height: 1.6; font-size: 1rem; }
+    .welcome-text h3 { margin: 20px 0; font-size: 1.1rem; }
+    .welcome-image { flex: 1; display: flex; justify-content: flex-end; }
+    .welcome-image img { max-width: 100%; border-radius: 15px; }
+    .btn-saibamais { 
+        display: inline-block; 
+        background: #D9383A; /* Detalhe em vermelho da marca */
+        color: #ffffff; 
+        padding: 10px 25px; 
+        border-radius: 20px; 
+        text-decoration: none; 
+        font-weight: bold; 
+    }
+    @media (max-width: 768px) {
+        .welcome-card { flex-direction: column-reverse; text-align: center; }
+    }
+</style>
+
+<section class="welcome-section">
+    <div class="welcome-card">
+        <div class="welcome-text">
+            <p>Bem-vindos à J-Daniel. Na nossa empresa, acreditamos que a tecnologia é a chave para transformar desafios complexos em soluções simples, eficientes e inteligentes para os nossos parceiros.</p>
+            <p>Especialistas em desenvolvimento de software e assistência técnica, trabalhamos focados na inovação contínua. A nossa missão é garantir que a sua infraestrutura digital esteja sempre disponível, segura e alinhada com as exigências do mercado actual.</p>
+            <p>O futuro é tecnológico e estamos preparados para construí-lo consigo. Explore os nossos serviços e descubra como podemos elevar o nível do seu negócio. Pela inovação e pelo sucesso!</p>
+            <h3>Direcção Geral - J-Daniel</h3>
+            <a href="paginais/herarquia.html" class="btn-saibamais">Saber mais</a>
+        </div>
+        <div class="welcome-image">
+            <img src="foto-diretor.jpg" alt="Diretor da J-Daniel">
+        </div>
+    </div>
+</section>
+<!-- FIM DO CORPO -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <!-- SECÇÃO DE PERGUNTAS FREQUENTES (FAQ) -->
+        <section class="faq-section" id="faq">
+            <div class="faq-3d-plate">
+                <div class="section-title-centered">
+                    <h2>Perguntas Frequentes</h2>
+                </div>
+
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>A J. Daniel faz assistência técnica ao domicílio ou na empresa?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>Sim. Deslocamo-nos até às instalações da sua empresa ou residência em Luanda (incluindo a zona do FUBU e arredores) para diagnosticar, reparar e fazer a manutenção preventiva dos seus equipamentos com a máxima rapidez.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Quais são os tipos de equipamentos que reparam?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>Somos especialistas na reparação e manutenção de impressoras, fotocopiadoras, computadores, sistemas de ponto biométrico, máquinas de contar notas, UPS, monitores/LCDs e infraestruturas de rede de dados.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Também vendem peças de reposição e consumíveis?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>Sim, comercializamos uma vasta gama de consumíveis e componentes originais, tais como toners, tinteiros, rolos fusores, transfer belts (esteiras) e kits de manutenção completos para garantir a longevidade dos seus aparelhos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Como funciona o serviço de desenvolvimento de Websites?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>Criamos websites modernos, rápidos e totalmente personalizados para o seu negócio. Todos os nossos projetos são responsivos (adaptam-se a telemóveis e computadores) e contam com sistemas escaláveis para ajudar a sua empresa a crescer no mercado digital.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMULÁRIO DE CONTACTOS E LOCALIZAÇÃO REAL -->
+        <section class="contact-section" id="contacto">
+            <div class="contact-container">
+                <div class="contact-form">
+                    <h3>Abra um Chamado Técnico</h3>
+                    <form action="#" method="POST">
+                        <div class="form-row">
+                            <input type="text" placeholder="Nome da Empresa / Cliente" required>
+                            <input type="email" placeholder="E-mail de Contacto" required>
+                        </div>
+                        <input type="text" placeholder="Equipamento Envolvido (Ex: Impressora, CCTV)" required>
+                        <textarea placeholder="Por favor, descreva os sintomas da avaria com detalhe..." required></textarea>
+                        <button type="submit" class="btn-submit">Enviar para Engenharia</button>
+                    </form>
+                </div>
+
+                <div class="info-sidebar">
+                    <div class="sidebar-item">
+                        <i class="fas fa-location-dot"></i>
+                        <div>
+                            <h4>Escritório Principal</h4>
+                            <p>Fuba: Rua 15 de Fevereiro, Luanda - Angola.</p>
+                        </div>
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Telefones de Suporte</h4>
+                            <p>922 784 111<br>922 785 111</p>
+                        </div>
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Departamento Comercial</h4>
+                            <p>comercial@j-daniel.com</p>
+                        </div>
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fab fa-whatsapp" style="color: #25d366;"></i>
+                        <div>
+                            <h4>WhatsApp Direto</h4>
+                            <p><a href="https://wa.me/244922784111" target="_blank">Clique para Iniciar Chat</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.22340231!2d13.224111!3d-8.922111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOMKwNTUnMTkuNiJTIDEzwrAxMycyNi44IkU!5e0!3m2!1spt-BR!2sao!4v1699999999999!5m2!1spt-BR!2sao" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DA ÁREA RESTRITA (MUDADO CONFORME PEDIDO) -->
+    <div id="clientModal" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+            
+            <!-- FORMULÁRIO DE VALIDAÇÃO DE CÓDIGO -->
+            <div id="loginFormSection">
+                <h2 style="color: var(--azul-mar); margin-bottom: 10px; font-weight:700;">ÁREA RESTRITA</h2>
+                <p style="color:#64748B; font-size: 0.85rem; margin-bottom:25px;">Introduza o código administrativo para gerir as publicações.</p>
+                <form id="restrictedCodeForm">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display:block; font-size:0.85rem; margin-bottom:5px; font-weight:500;">Código de Acesso</label>
+                        <input type="password" id="accessCodeInput" placeholder="••••••••" style="width:100%; padding:12px; border:1px solid #CBD5E1; border-radius:4px;" required>
+                        <span id="loginErrorMsg" style="color: var(--vermelho-mar); font-size: 0.8rem; display: none; margin-top: 5px;">Código incorreto! Tente novamente.</span>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:100%; border:none; cursor:pointer;">Autenticar Portal</button>
+                </form>
+            </div>
+
+            <!-- PAINEL INTERNO DE PUBLICAÇÃO (TESTEMUNHOS + PARCEIROS) -->
+            <div id="adminDashboardSection" class="admin-dashboard-panel">
+                <h2 style="color: var(--azul-mar); margin-bottom: 5px; font-weight:700;">Painel de Publicações</h2>
+                <p style="color:#64748B; font-size: 0.85rem; margin-bottom:15px;">Gira os comentários dos clientes e os logótipos dos parceiros exibidos no site.</p>
+
+                <!-- SEPARADORES DO PAINEL -->
+                <div style="display:flex; gap:8px; border-bottom: 1px solid #E2E8F0; margin-bottom:20px;">
+                    <button type="button" id="tabTestemunhosBtn" class="admin-tab-btn active-tab" style="flex:1; padding:10px; border:none; background:none; cursor:pointer; font-weight:600; color: var(--azul-mar); border-bottom: 3px solid var(--vermelho-mar);">Testemunhos</button>
+                    <button type="button" id="tabParceirosBtn" class="admin-tab-btn" style="flex:1; padding:10px; border:none; background:none; cursor:pointer; font-weight:600; color:#94A3B8; border-bottom: 3px solid transparent;">Parceiros</button>
+                </div>
+
+                <!-- PAINEL: TESTEMUNHOS -->
+                <div id="tabTestemunhosPanel">
+                    <form id="addTestimonialForm" style="border-bottom: 1px solid #E2E8F0; padding-bottom: 20px; margin-bottom: 20px;">
+                        <div class="admin-input-group">
+                            <label>Nome do Cliente</label>
+                            <input type="text" id="adminName" placeholder="Ex: Engenheiro Carlos Silva" required>
+                        </div>
+                        <div class="admin-input-group">
+                            <label>Link da Imagem (Avatar)</label>
+                            <input type="text" id="adminImg" placeholder="https://linkdafoto.com/foto.jpg" value="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop">
+                        </div>
+                        <div class="admin-input-group">
+                            <label>Comentário / Opinião</label>
+                            <textarea id="adminComment" placeholder="Escreva o que o cliente disse sobre os serviços..." rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width:100%; border:none; padding:10px; cursor:pointer;">Publicar Testemunho</button>
+                    </form>
+
+                    <h3 style="color: var(--azul-mar); font-size: 1rem; margin-bottom: 10px;">Comentários Ativos</h3>
+                    <div id="adminItemsList">
+                        <!-- Gerados dinamicamente via JS -->
+                    </div>
+                </div>
+
+                <!-- PAINEL: PARCEIROS -->
+                <div id="tabParceirosPanel" style="display:none;">
+                    <form id="addPartnerForm" style="border-bottom: 1px solid #E2E8F0; padding-bottom: 20px; margin-bottom: 20px;">
+                        <div class="admin-input-group">
+                            <label>Nome do Parceiro</label>
+                            <input type="text" id="adminPartnerName" placeholder="Ex: NOVA EMPRESA" required>
+                        </div>
+                        <div class="admin-input-group">
+                            <label>Link do Logótipo</label>
+                            <input type="text" id="adminPartnerImg" placeholder="https://linkdologo.com/logo.png" required>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width:100%; border:none; padding:10px; cursor:pointer;">Adicionar Parceiro</button>
+                    </form>
+
+                    <h3 style="color: var(--azul-mar); font-size: 1rem; margin-bottom: 10px;">Parceiros Adicionados</h3>
+                    <p style="color:#94A3B8; font-size:0.78rem; margin-bottom:10px;">Os 5 parceiros originais (VFM, AFRICEL, AGT, UNITEL, ZAP) mantêm-se fixos. Aqui só pode eliminar os que adicionar.</p>
+                    <div id="adminPartnersList">
+                        <!-- Gerados dinamicamente via JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RODAPÉ CORPORATIVO -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 style="color:white">J-DANIEL</h3>
+                <p style="margin-top: 15px;">Especialistas em manter a infraestrutura de Luanda ativa. Venda e reparações com a maior garantia do mercado.</p>
+                
+                <div class="social-container">
+                    <a href="#" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Links Úteis</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#sobre">Sobre Nós</a></li>
+                    <li><a href="#manutencao">Manutenção Técnica</a></li>
+                    <li><a href="#vendas">Equipamentos e Peças</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Suporte ao Cliente</h3>
+                <p>Segunda a Sexta — 08h00 às 17h00<br>Sábados — 09h00 às 13h00</p>
+                
+                <div class="newsletter-box">
+                    <input type="email" placeholder="Introduza o seu e-mail para subscrever" required>
+                    <button type="button">Subscrever</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>J-DANIEL © 2026 - Todos os Direitos Reservados.</p>
+        </div>
+    </footer>
+
+    <!-- EXECUÇÃO DE SCRIPTS E COMPORTAMENTOS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // --- ECRÃ DE ABERTURA: simula a construção do site e revela quando tudo está pronto ---
+        (function() {
+            // Verifica se já foi mostrado nesta sessão
+            if (sessionStorage.getItem('preloader_shown')) {
+                document.getElementById('site-preloader').style.display = 'none';
+                return;
+            }
+
+            document.body.style.overflow = 'hidden';
+            const preloader = document.getElementById('site-preloader');
+            const barFill = document.getElementById('preloaderBarFill');
+            const percentLabel = document.getElementById('preloaderPercent');
+            let progress = 0;
+            let pageReady = false;
+
+            const tick = setInterval(function() {
+                const remaining = (pageReady ? 100 : 90) - progress;
+                progress += Math.max(0.5, remaining * 0.12);
+                if (progress >= 100) progress = 100;
+                barFill.style.width = progress + '%';
+                percentLabel.textContent = Math.floor(progress) + '%';
+                if (progress >= 100) {
+                    clearInterval(tick);
+                    setTimeout(function() {
+                        preloader.classList.add('hide');
+                        document.body.style.overflow = '';
+                        sessionStorage.setItem('preloader_shown', 'true'); // Marca como visto
+                    }, 250);
+                }
+            }, 90);
+
+            window.addEventListener('load', function() {
+                pageReady = true;
+            });
+        })();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- EFEITO DINÂMICO DE ESCRITA (TYPEWRITER) ---
+            const targetTitle = document.querySelector('#typewriter-title span:first-child');
+            const textToType = "Evite Paragens na sua Organização";
+            let charIndex = 0;
+            let isDeleting = false;
+            let typingSpeed = 100;
+
+            function handleTypewriter() {
+                if (!isDeleting && charIndex < textToType.length) {
+                    // Escrevendo
+                    targetTitle.innerHTML += textToType.charAt(charIndex);
+                    charIndex++;
+                    typingSpeed = 100; 
+                } else if (isDeleting && charIndex > 0) {
+                    // Apagando
+                    targetTitle.innerHTML = textToType.substring(0, charIndex - 1);
+                    charIndex--;
+                    typingSpeed = 50; 
+                }
+
+                // Troca de estados
+                if (charIndex === textToType.length) {
+                    isDeleting = true;
+                    typingSpeed = 3000; // Tempo parado exibindo o texto completo
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    typingSpeed = 500; // Tempo parado antes de recomeçar a escrever
+                }
+
+                setTimeout(handleTypewriter, typingSpeed);
+            }
+            handleTypewriter();
+
+
+            // --- BASE DE DADOS DOS TESTEMUNHOS (LOCALSTORAGE PARA FIXAR DADOS) ---
+            let defaultTestimonials = [
+                {
+                    id: 1,
+                    name: "Manuel Augusto (Director TI)",
+                    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop",
+                    text: "A assistência nas nossas copiadoras corporativas foi excelente. Reduzimos as paragens operacionais a zero desde o início do contrato preventivo."
+                },
+                {
+                    id: 2,
+                    name: "Dra. Maria Antónia",
+                    img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop",
+                    text: "Excelente atendimento no suporte ao nosso sistema de ponto biométrico e câmaras. Equipa técnica altamente qualificada em Luanda."
+                }
+            ];
+
+            if (!localStorage.getItem('jdaniel_testimonials')) {
+                localStorage.setItem('jdaniel_testimonials', JSON.stringify(defaultTestimonials));
+            }
+
+            // --- LÓGICA DO CARROSSEL DE TESTEMUNHOS (DIREITA PARA ESQUERDA) ---
+            const track = document.getElementById('testimonialsTrack');
+            let slideIndex = 0;
+            let slideTimer;
+
+            function renderTestimonials() {
+                const list = JSON.parse(localStorage.getItem('jdaniel_testimonials')) || [];
+                track.innerHTML = '';
+                
+                if(list.length === 0) {
+                    track.innerHTML = '<div class="testimonial-card active"><p class="testimonial-text">Sem comentários publicados de momento.</p></div>';
+                    return;
+                }
+
+                list.forEach((t, index) => {
+                    const card = document.createElement('div');
+                    card.className = `testimonial-card ${index === 0 ? 'active' : ''}`;
+                    card.innerHTML = `
+                        <img src="${t.img}" class="testimonial-avatar" alt="${t.name}">
+                        <p class="testimonial-text">"${t.text}"</p>
+                        <span class="testimonial-author">${t.name}</span>
+                    `;
+                    track.appendChild(card);
+                });
+
+                // Reiniciar animação automatizada segura
+                slideIndex = 0;
+                startTestimonialAutoPlay();
+                renderAdminList();
+            }
+
+            function nextTestimonial() {
+                const cards = document.querySelectorAll('.testimonial-card');
+                if (cards.length <= 1) return;
+
+                let currentCard = cards[slideIndex];
+                // Definir próximo índice
+                slideIndex = (slideIndex + 1) % cards.length;
+                let nextCard = cards[slideIndex];
+
+                // Preparar o próximo card colocando-o bem na direita fora da tela
+                nextCard.style.transition = 'none';
+                nextCard.style.left = '100%';
+                nextCard.classList.remove('exit');
+                nextCard.classList.add('active');
+
+                // Forçar o browser a renderizar a posição inicial antes de animar
+                nextCard.offsetHeight; 
+
+                // Aplicar transição de movimento deslizando da direita para a esquerda
+                nextCard.style.transition = 'transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), left 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                currentCard.style.transition = 'transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), left 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+
+                currentCard.classList.remove('active');
+                currentCard.classList.add('exit');
+                nextCard.style.left = '0';
+            }
+
+            function startTestimonialAutoPlay() {
+                clearInterval(slideTimer);
+                slideTimer = setInterval(nextTestimonial, 4000); // Troca a cada 4 segundos de forma bonita
+            }
+
+
+            // --- RENDERIZAR LISTA DE ELIMINAÇÃO DENTRO DO ADMIN ---
+            const adminItemsList = document.getElementById('adminItemsList');
+            
+            function renderAdminList() {
+                const list = JSON.parse(localStorage.getItem('jdaniel_testimonials')) || [];
+                adminItemsList.innerHTML = '';
+                
+                list.forEach(t => {
+                    const div = document.createElement('div');
+                    div.className = 'admin-testimonial-item';
+                    div.innerHTML = `
+                        <span><strong>${t.name}</strong>: ${t.text.substring(0, 40)}...</span>
+                        <button class="btn-delete-testimonial" data-id="${t.id}">Eliminar</button>
+                    `;
+                    adminItemsList.appendChild(div);
+                });
+
+                // Atribuir eventos de clique nos botões Eliminar
+                document.querySelectorAll('#adminItemsList .btn-delete-testimonial').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idToDelete = parseInt(this.getAttribute('data-id'));
+                        let currentList = JSON.parse(localStorage.getItem('jdaniel_testimonials')) || [];
+                        currentList = currentList.filter(item => item.id !== idToDelete);
+                        localStorage.setItem('jdaniel_testimonials', JSON.stringify(currentList));
+                        renderTestimonials();
+                    });
+                });
+            }
+
+
+            // --- SUBMISSÃO DE NOVO COMENTÁRIO VIA PAINEL ---
+            document.getElementById('addTestimonialForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const nameInput = document.getElementById('adminName');
+                const imgInput = document.getElementById('adminImg');
+                const commentInput = document.getElementById('adminComment');
+
+                let currentList = JSON.parse(localStorage.getItem('jdaniel_testimonials')) || [];
+                
+                const newTestimonial = {
+                    id: Date.now(),
+                    name: nameInput.value,
+                    img: imgInput.value || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop',
+                    text: commentInput.value
+                };
+
+                currentList.push(newTestimonial);
+                localStorage.setItem('jdaniel_testimonials', JSON.stringify(currentList));
+
+                // Limpar campos
+                nameInput.value = '';
+                commentInput.value = '';
+
+                // Atualizar views
+                renderTestimonials();
+            });
+
+
+            // --- SISTEMA DE ACESSO COM CÓDIGO EXCLUSIVO ---
+            const loginFormSection = document.getElementById('loginFormSection');
+            const adminDashboardSection = document.getElementById('adminDashboardSection');
+            const restrictedCodeForm = document.getElementById('restrictedCodeForm');
+            const accessCodeInput = document.getElementById('accessCodeInput');
+            const loginErrorMsg = document.getElementById('loginErrorMsg');
+
+            restrictedCodeForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Código obrigatório definido exatamente conforme instrução
+                if (accessCodeInput.value === 'feliciano.bombo.23') {
+                    loginErrorMsg.style.display = 'none';
+                    loginFormSection.style.display = 'none';
+                    adminDashboardSection.style.display = 'block';
+                    accessCodeInput.value = '';
+                } else {
+                    loginErrorMsg.style.display = 'block';
+                }
+            });
+
+
+            // Inicializa a renderização dos testemunhos em tela
+            renderTestimonials();
+
+
+            // --- COMPORTAMENTO DO MODAL DA ÁREA RESTRITA ---
+            const modal = document.getElementById('clientModal');
+            const openBtn = document.getElementById('openModal');
+            const closeBtn = document.getElementById('closeModalBtn');
+
+            openBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                modal.style.display = 'flex';
+            });
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+                // Resetar estado ao fechar o modal
+                loginFormSection.style.display = 'block';
+                adminDashboardSection.style.display = 'none';
+                loginErrorMsg.style.display = 'none';
+            });
+            window.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    loginFormSection.style.display = 'block';
+                    adminDashboardSection.style.display = 'none';
+                    loginErrorMsg.style.display = 'none';
+                }
+            });
+
+
+            // --- OUTROS COMPORTAMENTOS EXISTENTES (SWIPER E MENUS) ---
+            var swiper = new Swiper('.mySwiper', {
+                effect: "coverflow",
+                grabCursor: true,
+                centeredSlides: true,
+                slidesPerView: "auto",
+                coverflowEffect: {
+                    rotate: 0,
+                    stretch: 0,
+                    depth: 100,
+                    modifier: 3,
+                    slideShadows: true
+                },
+                loop: true,
+                autoplay: {
+                    delay: 3000,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true
+                },
+                breakpoints: {
+                    320: { slidesPerView: 1 },
+                    768: { slidesPerView: 2 },
+                    1200: { slidesPerView: 3 }
+                }
+            });
+
+            const topBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 400) {
+                    topBtn.style.display = 'flex';
+                } else {
+                    topBtn.style.display = 'none';
+                }
+            });
+            topBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            const barBtn = document.getElementById('barBtn');
+            const menuList = document.getElementById('menuList');
+            barBtn.addEventListener('click', function() {
+                if(menuList.style.display === 'flex') {
+                    menuList.style.display = 'none';
+                } else {
+                    menuList.style.display = 'flex';
+                    menuList.style.flexDirection = 'column';
+                    menuList.style.position = 'absolute';
+                    menuList.style.top = '100%';
+                    menuList.style.left = '0';
+                    menuList.style.width = '100%';
+                    menuList.style.backgroundColor = '#0A2540';
+                    menuList.style.padding = '20px';
+                }
+            });
+
+            // --- LÓGICA DE PARCEIROS (fixos + adicionados na Área Restrita) ---
+            const defaultPartners = [
+                { name: "VFM", img: "paginais/imagens/logo.png", fixed: true },
+                { name: "AFRICEL", img: "paginais/imagens/Africell_Logo-removebg-preview.png", fixed: true },
+                { name: "AGT", img: "paginais/imagens/R.png", fixed: true },
+                { name: "UNITEL", img: "paginais/imagens/unitel-logo-png_seeklogo-145525-removebg-preview.png", fixed: true },
+                { name: "ZAP", img: "paginais/imagens/zap-removebg-preview.png", fixed: true }
+            ];
+
+            const partnersContainer = document.getElementById('partnersCarouselContainer');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            let pIndex = 0;
+            let pTimer;
+
+            function getCustomPartners() {
+                return JSON.parse(localStorage.getItem('jdaniel_partners_custom')) || [];
+            }
+
+            function getAllPartners() {
+                return defaultPartners.concat(getCustomPartners());
+            }
+
+            function renderPartners() {
+                const all = getAllPartners();
+                partnersContainer.innerHTML = '';
+                all.forEach((p, i) => {
+                    const div = document.createElement('div');
+                    div.className = 'partner-item' + (i === 0 ? ' active' : '');
+                    div.innerHTML = `
+                        <div class="partner-logo-wrapper">
+                            <img src="${p.img}" alt="${p.name}">
+                        </div>
+                        <span class="partner-name">${p.name}</span>
+                    `;
+                    partnersContainer.appendChild(div);
+                });
+                pIndex = 0;
+                resetPartnerTimer();
+            }
+
+            function updatePartner(newIndex) {
+                const items = document.querySelectorAll('.partner-item');
+                if(items.length === 0) return;
+                items[pIndex].classList.remove('active');
+                pIndex = (newIndex + items.length) % items.length;
+                items[pIndex].classList.add('active');
+            }
+
+            function resetPartnerTimer() {
+                clearInterval(pTimer);
+                pTimer = setInterval(() => updatePartner(pIndex + 1), 3000);
+            }
+
+            if(prevBtn && nextBtn) {
+                prevBtn.addEventListener('click', function() { updatePartner(pIndex - 1); resetPartnerTimer(); });
+                nextBtn.addEventListener('click', function() { updatePartner(pIndex + 1); resetPartnerTimer(); });
+            }
+
+            renderPartners();
+
+            // --- PAINEL ADMIN: GESTÃO DE PARCEIROS ---
+            const adminPartnersList = document.getElementById('adminPartnersList');
+
+            function renderAdminPartnersList() {
+                const custom = getCustomPartners();
+                adminPartnersList.innerHTML = '';
+                if (custom.length === 0) {
+                    adminPartnersList.innerHTML = '<p style="color:#94A3B8; font-size:0.8rem;">Ainda não adicionou nenhum parceiro extra.</p>';
+                    return;
+                }
+                custom.forEach(p => {
+                    const div = document.createElement('div');
+                    div.className = 'admin-testimonial-item';
+                    div.innerHTML = `
+                        <span><strong>${p.name}</strong></span>
+                        <button class="btn-delete-testimonial btn-delete-partner" data-id="${p.id}">Eliminar</button>
+                    `;
+                    adminPartnersList.appendChild(div);
+                });
+                document.querySelectorAll('#adminPartnersList .btn-delete-partner').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idToDelete = parseInt(this.getAttribute('data-id'));
+                        let currentList = getCustomPartners().filter(item => item.id !== idToDelete);
+                        localStorage.setItem('jdaniel_partners_custom', JSON.stringify(currentList));
+                        renderAdminPartnersList();
+                        renderPartners();
+                    });
+                });
+            }
+
+            document.getElementById('addPartnerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const nameInput = document.getElementById('adminPartnerName');
+                const imgInput = document.getElementById('adminPartnerImg');
+
+                let currentList = getCustomPartners();
+                currentList.push({ id: Date.now(), name: nameInput.value, img: imgInput.value });
+                localStorage.setItem('jdaniel_partners_custom', JSON.stringify(currentList));
+
+                nameInput.value = '';
+                imgInput.value = '';
+
+                renderAdminPartnersList();
+                renderPartners();
+            });
+
+            renderAdminPartnersList();
+
+            // --- PAINEL ADMIN: SEPARADORES (TESTEMUNHOS / PARCEIROS) ---
+            const tabTestemunhosBtn = document.getElementById('tabTestemunhosBtn');
+            const tabParceirosBtn = document.getElementById('tabParceirosBtn');
+            const tabTestemunhosPanel = document.getElementById('tabTestemunhosPanel');
+            const tabParceirosPanel = document.getElementById('tabParceirosPanel');
+
+            tabTestemunhosBtn.addEventListener('click', function() {
+                tabTestemunhosPanel.style.display = 'block';
+                tabParceirosPanel.style.display = 'none';
+                tabTestemunhosBtn.style.color = 'var(--azul-mar)';
+                tabTestemunhosBtn.style.borderBottom = '3px solid var(--vermelho-mar)';
+                tabParceirosBtn.style.color = '#94A3B8';
+                tabParceirosBtn.style.borderBottom = '3px solid transparent';
+            });
+
+            tabParceirosBtn.addEventListener('click', function() {
+                tabParceirosPanel.style.display = 'block';
+                tabTestemunhosPanel.style.display = 'none';
+                tabParceirosBtn.style.color = 'var(--azul-mar)';
+                tabParceirosBtn.style.borderBottom = '3px solid var(--vermelho-mar)';
+                tabTestemunhosBtn.style.color = '#94A3B8';
+                tabTestemunhosBtn.style.borderBottom = '3px solid transparent';
+            });
+
+            // FAQ
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const item = this.parentElement;
+                    const answer = this.nextElementSibling;
+                    if (item.classList.contains('active')) {
+                        answer.style.maxHeight = null;
+                        item.classList.remove('active');
+                    } else {
+                        document.querySelectorAll('.faq-item').forEach(act => {
+                            act.classList.remove('active');
+                            act.querySelector('.faq-answer').style.maxHeight = null;
+                        });
+                        item.classList.add('active');
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G. Daniel | Reparação e Manutenção Especializada de CCTV</title>
+    
+    <!-- Iconografia e Fontes de Alta Qualidade -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --azul-mar: #0A2540;
+            --azul-profundo: #07192B;
+            --azul-claro: #639fab;
+            --vermelho-mar: #D9383A;
+            --vermelho-hover: #B82325;
+            --bg-site: #F8FAFC;
+            --card-light: #FFFFFF;
+            --texto-escuro: #1E293B;
+            --texto-claro: #F1F5F9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-site);
+            color: var(--texto-escuro);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* BARRA SUPERIOR */
+        header {
+            background-color: var(--azul-mar);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 6%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            border-bottom: 3px solid var(--vermelho-mar);
+        }
+
+        .logo-text {
+            color: var(--texto-claro);
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .logo-text span {
+            color: var(--vermelho-mar);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--texto-claro);
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--vermelho-mar);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--azul-mar);
+            min-width: 250px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-radius: 6px;
+            padding: 10px 0;
+            border-top: 2px solid var(--vermelho-mar);
+            list-style: none;
+            margin: 0;
+        }
+
+        .dropdown:hover .submenu {
+            display: block;
+        }
+
+        .submenu a {
+            color: var(--texto-claro);
+            padding: 10px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .submenu a:hover {
+            background-color: rgba(217, 56, 58, 0.1);
+            color: var(--vermelho-mar);
+            padding-left: 25px;
+        }
+
+        .area-restrita {
+            background-color: var(--vermelho-mar);
+            color: var(--texto-claro);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(217, 56, 58, 0.3);
+        }
+
+        .area-restrita:hover {
+            background-color: var(--vermelho-hover);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            color: var(--texto-claro);
+            cursor: pointer;
+        }
+
+        /* --- HERO COM ENFOQUE NA REPARAÇÃO E CONTADORES --- */
+        .cctv-hero {
+            background: linear-gradient(135deg, #07192B 45%, rgba(10, 37, 64, 0.85)), url('https://images.unsplash.com/photo-1525498128493-380d1990a112?q=80') center/cover no-repeat;
+            padding: 80px 6%;
+            color: var(--texto-claro);
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 40px;
+            min-height: 75vh;
+        }
+
+        .hero-left {
+            text-align: left;
+        }
+
+        .tag-seguranca {
+            background: var(--vermelho-mar);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .cctv-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .cctv-hero h1 span {
+            color: var(--vermelho-mar);
+            display: block;
+        }
+
+        .cctv-hero p {
+            font-size: 1rem;
+            color: #94A3B8;
+            max-width: 650px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Zona dos Contadores no Topo */
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            color: var(--vermelho-mar);
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: #94A3B8;
+            margin-top: 2px;
+        }
+
+        /* A Única Câmara em Destaque no Papel */
+        .hero-right-camera {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .camera-frame {
+            width: 100%;
+            max-width: 340px;
+            height: 340px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            background: url('https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=600') center/cover no-repeat;
+            border: 6px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            animation: morphing 10s infinite alternate ease-in-out;
+        }
+
+        @keyframes morphing {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            100% { border-radius: 50% 50% 30% 75% / 60% 40% 60% 40%; }
+        }
+
+        /* --- SEÇÃO BRANCA: REPARAÇÃO, MANUTENÇÃO E QUALIDADES G. DANIEL --- */
+        .tech-showcase {
+            padding: 80px 6%;
+            background-color: var(--card-light);
+        }
+
+        .showcase-title {
+            margin-bottom: 50px;
+        }
+
+        .showcase-title h2 {
+            font-size: 2rem;
+            color: var(--azul-mar);
+            font-weight: 800;
+        }
+
+        .showcase-title div {
+            width: 50px;
+            height: 3px;
+            background-color: var(--vermelho-mar);
+            margin-top: 12px;
+        }
+
+        .row-tecnologica {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .row-tecnologica:last-child {
+            margin-bottom: 0;
+        }
+
+        .row-tecnologica.inverter {
+            direction: rtl;
+        }
+
+        .row-tecnologica.inverter .tech-text {
+            direction: ltr;
+        }
+
+        .tech-text h3 {
+            font-size: 1.5rem;
+            color: var(--azul-mar);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .tech-text p {
+            color: #64748B;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .tech-points {
+            list-style: none;
+        }
+
+        .tech-points li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: var(--texto-escuro);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .tech-points li i {
+            color: var(--vermelho-mar);
+            font-size: 0.95rem;
+        }
+
+        .tech-visual-box {
+            background: var(--bg-site);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.02);
+        }
+
+        .tech-visual-box h4 {
+            font-size: 1.1rem;
+        }
+
+        /* --- SEÇÃO AZUL: GLASSMORPHISM DA MANUTENÇÃO PREVENTIVA --- */
+        .glass-monitoring {
+            padding: 80px 6%;
+            background: linear-gradient(180deg, var(--azul-mar) 0%, var(--azul-profundo) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .glass-headline {
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .glass-headline h2 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .glass-headline p {
+            color: #94A3B8;
+            font-size: 0.95rem;
+        }
+
+        .glass-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 35px;
+            border-radius: 10px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(217, 56, 58, 0.4);
+            transform: translateY(-4px);
+        }
+
+        .glass-card .num-big {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--vermelho-mar);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .glass-card h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--texto-claro);
+        }
+
+        .glass-card p {
+            color: #94A3B8;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        /* BANNER FINAL WHATSAPP */
+        .whatsapp-banner {
+            background-color: #FFFFFF;
+            padding: 60px 6%;
+            text-align: center;
+            color: var(--texto-escuro);
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .whatsapp-banner h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--azul-mar);
+        }
+
+        .whatsapp-banner p {
+            color: #64748B;
+            font-size: 0.95rem;
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            background-color: #1fc057;
+        }
+
+        /* MODAL ADMINISTRATIVO */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 37, 64, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: #fff;
+            padding: 35px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px; right: 15px;
+            font-size: 24px; border: none; background: transparent; cursor: pointer;
+            color: #64748B;
+        }
+
+        /* RODAPÉ */
+        footer {
+            background-color: #07192B;
+            color: var(--texto-claro);
+            padding: 50px 6% 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 35px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-col h3 {
+            color: var(--texto-claro);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            position: relative;
+            padding-bottom: 6px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 30px; height: 2px;
+            background-color: var(--vermelho-mar);
+        }
+
+        .footer-col p {
+            color: #94A3B8;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .social-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background-color: var(--azul-mar);
+            color: var(--texto-claro);
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--azul-claro);
+            transform: translateY(-2px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--vermelho-mar);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            color: #64748B;
+            font-size: 0.8rem;
+        }
+
+        #backToTop {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--vermelho-mar); color: white;
+            width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+            border-radius: 6px; cursor: pointer; z-index: 999; display: none;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 1024px) {
+            .cctv-hero { grid-template-columns: 1fr; text-align: center; padding-top: 50px; }
+            .hero-left { text-align: center; }
+            .hero-stats { justify-content: center; }
+            .hero-right-camera { order: -1; margin-bottom: 15px; }
+            .row-tecnologica, .row-tecnologica.inverter { grid-template-columns: 1fr; gap: 30px; direction: ltr; }
+            .glass-container { grid-template-columns: 1fr; }
+            .cctv-hero h1 { font-size: 2.1rem; }
+        }
+
+        @media (max-width: 900px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%; left: 0; width: 100%;
+                background-color: var(--azul-mar);
+                padding: 20px; gap: 15px;
+                border-top: 2px solid var(--vermelho-mar);
+            }
+            .nav-menu.active { display: flex; }
+            .mobile-menu { display: block; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-col h3::after { left: 50%; transform: translateX(-50%); }
+            .social-container { justify-content: center; }
+        }
+    </style>
+
+    <style id="sitewide-typography-fix">
+        /* ===== PADRONIZAÇÃO GLOBAL DE TIPOGRAFIA E RESPONSIVIDADE (J-DANIEL) ===== */
+        h1 { font-size: clamp(2rem, 4.5vw, 3.2rem) !important; line-height: 1.2 !important; }
+        h2 { font-size: clamp(1.5rem, 3vw, 2.1rem) !important; line-height: 1.3 !important; }
+        h3 { font-size: clamp(1.1rem, 2vw, 1.35rem) !important; line-height: 1.4 !important; }
+        h4 { font-size: 1.05rem !important; }
+        .logo-text { font-size: 1.8rem !important; }
+        .nav-link { font-size: 0.95rem !important; }
+        .area-restrita { font-size: 0.9rem !important; padding: 12px 22px !important; }
+        img { max-width: 100%; height: auto; }
+        @media (max-width: 600px) {
+            h1 { font-size: clamp(1.8rem, 8vw, 2.3rem) !important; }
+            h2 { font-size: clamp(1.35rem, 6vw, 1.7rem) !important; }
+            h3 { font-size: 1.1rem !important; }
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+         <div class="logo-text">J-DAN<span>IEL</span></div>
+        <div class="mobile-menu" id="barBtn"><i class="fas fa-bars"></i></div>
+        <div class="nav">
+            <ul class="nav-menu" id="menuList">
+                <li><a href="..\index.html" class="nav-link">Início</a></li>
+                <li><a href="sobre.html" class="nav-link">Sobre Nós</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link" style="color: var(--vermelho-mar);">Serviços Técnicos <i class="fas fa-chevron-down" style="font-size:0.7rem"></i></a>
+                    <ul class="submenu">
+                        <li><a href="impressora.html">Reparação de Impressoras</a></li>
+                        <li><a href="contadores.html">Contadores de Notas</a></li>
+                        <li><a href="pontos.html">Pontos Biométricos</a></li>
+                        <li><a href="cctv.html" style="color: var(--vermelho-mar);">CCTV</a></li>
+                        <li><a href="redes.html">Instalação de Rede</a></li>
+                        <li><a href="ups.html">UPS</a></li>
+                        <li><a href="tv.html">TV, Monitor e LCD</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" class="nav-link">Vendas e Peças</a></li>
+                <li><a href="contacto.html" class="nav-link">Contactos</a></li>
+            </ul>
+          
+        </div>
+    </header>
+
+    <!-- HERO COM ENFOQUE EM REPARAÇÃO E MANUTENÇÃO (NÚMEROS APARTIR DO ZERO) -->
+    <section class="cctv-hero">
+        <div class="hero-left">
+            <div class="tag-seguranca"><i class="fas fa-screwdriver-wrench"></i> Engenharia G. Daniel</div>
+            <h1>Manutenção Líder e <span>Reparação Ativa de CCTV</span></h1>
+            <p>Na G. Daniel, garantimos o pleno funcionamento do seu sistema de segurança. Somos especialistas em diagnosticar falhas, reparar hardware danificado e executar planos rigorosos de manutenção preventiva e corretiva para empresas.</p>
+            
+            <!-- Contadores Numéricos Animados -->
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3 class="counter" data-target="1420">0</h3>
+                    <p>Câmaras Reparadas</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="100">0</h3>
+                    <p>% Taxa de Sucesso</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="12">0</h3>
+                    <p>Meses de Garantia</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-right-camera">
+            <div class="camera-frame"></div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO BRANCA: DETALHE TÉCNICO DOS SERVIÇOS E QUALIDADES G. DANIEL -->
+    <section class="tech-showcase">
+        <div class="showcase-title">
+            <h2>Porquê a G. Daniel para Cuidar do Seu Sistema?</h2>
+            <div></div>
+        </div>
+
+        <!-- Fila 1: Engenharia de Reparação -->
+        <div class="row-tecnologica">
+            <div class="tech-text">
+                <h3>Reparação Corretiva Avançada</h3>
+                <p>Câmaras fora de serviço ou com imagem distorcida colocam o seu património em risco. A equipa da G. Daniel atua rapidamente na substituição de componentes eletrónicos, calibração de lentes e reconfiguração de gravadores DVR/NVR bloqueados.</p>
+                <ul class="tech-points">
+                    <li><i class="fas fa-check-circle"></i> Reparação de circuitos e conectores PoE ou coaxiais</li>
+                    <li><i class="fas fa-check-circle"></i> Troca de sensores de imagem e lentes danificadas</li>
+                    <li><i class="fas fa-check-circle"></i> Recuperação de acessos administrativos perdidos</li>
+                </ul>
+            </div>
+            <div class="tech-visual-box">
+                <div style="font-size: 2rem; color: var(--azul-mar);"><i class="fas fa-bolt"></i></div>
+                <h4 style="font-weight: 700; color: var(--azul-mar)">Intervenção Ágil</h4>
+                <p style="margin: 0; font-size: 0.85rem; color: #64748B;">Minimizamos o tempo de inatividade do seu sistema de segurança com diagnósticos precisos em laboratório ou no local.</p>
+            </div>
+        </div>
+
+        <!-- Fila 2: Outros Serviços Integrados da Empresa -->
+        <div class="row-tecnologica inverter">
+            <div class="tech-text">
+                <h3>Mais Soluções e Cenas Tecnológicas</h3>
+                <p>O nosso conhecimento vai muito além das câmaras de segurança. A G. Daniel destaca-se no mercado corporativo pela sua versatilidade, dominando infraestruturas de redes estruturadas, controlo biométrico de assiduidade, sistemas de energia contínua (UPS) e reparações complexas de hardware de informática.</p>
+                <ul class="tech-points">
+                    <li><i class="fas fa-check-circle"></i> Reparação de impressoras industriais e contadores de notas</li>
+                    <li><i class="fas fa-check-circle"></i> Manutenção estruturada e preventiva de redes</li>
+                    <li><i class="fas fa-check-circle"></i> Assistência e suporte técnico de confiança permanente</li>
+                </ul>
+            </div>
+            <div class="tech-visual-box">
+                <div style="font-size: 2rem; color: var(--azul-mar);"><i class="fas fa-layer-group"></i></div>
+                <h4 style="font-weight: 700; color: var(--azul-mar)">Parceiro Tecnológico Único</h4>
+                <p style="margin: 0; font-size: 0.85rem; color: #64748B;">Resolvemos múltiplas necessidades da sua infraestrutura corporativa sob o mesmo selo de excelência e rigor.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO AZUL: GLASSMORPHISM DA MANUTENÇÃO PREVENTIVA -->
+    <section class="glass-monitoring">
+        <div class="glass-headline">
+            <h2>Planos de Manutenção Preventiva</h2>
+            <p>Evite falhas catastróficas. A manutenção programada da G. Daniel preserva a vida útil dos seus equipamentos e mantém a vigilância 100% ativa.</p>
+        </div>
+
+        <div class="glass-container">
+            <div class="glass-card">
+                <div class="num-big">01</div>
+                <h4>Otimização Estrutural</h4>
+                <p>Limpeza de óticas, verificação de caixas estanques isoladoras, testes de baterias e reaperto de fixações mecânicas anti-sabotagem.</p>
+            </div>
+            <div class="glass-card">
+                <div class="num-big">02</div>
+                <h4>Análise Logicial de Redes</h4>
+                <p>Atualização de firmware de segurança contra invasões, verificação da integridade de discos rígidos e testes de redundância de dados.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAMADA WHATSAPP (BRANCA - RESPIRO VISUAL) -->
+    <section class="whatsapp-banner">
+        <h2>Recupere a Segurança das Suas Instalações Agora</h2>
+        <p>Câmaras desligadas ou com falhas são um convite ao perigo. Fale diretamente com o suporte técnico qualificado da G. Daniel.</p>
+        <a href="https://wa.me/2449XXXXXXXX?text=Olá!%20Gostaria%20de%20agendar%20uma%20manutenção%20ou%20reparação%20no%20meu%20sistema%20de%20CCTV%20com%20a%20G.%20Daniel." target="_blank" class="btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> Solicitar Assistência Técnica
+        </a>
+    </section>
+
+    <!-- BOTÃO DE VOLTAR AO TOPO -->
+    <div id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+    <!-- MODAL ADMINISTRATIVO -->
+    <div id="clientModal" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+            <h2 style="color: var(--azul-mar); margin-bottom: 10px; font-weight:700; font-size: 1.3rem;">ÁREA RESTRITA</h2>
+            <p style="color:#64748B; font-size: 0.8rem; margin-bottom:20px;">Introduza o código administrativo para gerir o portal.</p>
+            <form id="restrictedCodeForm">
+                <input type="password" id="accessCodeInput" placeholder="••••••••" style="width:100%; padding:10px; border:1px solid #CBD5E1; border-radius:4px; margin-bottom:15px; font-size:0.9rem;" required>
+                <button type="submit" style="width:100%; background-color: var(--vermelho-mar); color: white; padding: 10px; border:none; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.9rem;">Autenticar Portal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 style="color:white">J-Daniel</h3>
+                <p style="margin-top: 10px;">Líderes no desenvolvimento de soluções corporativas, infraestruturas de redes estruturadas, segurança eletrónica e gestão de energia</p>
+                <div class="social-container">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Links Úteis</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="#">Sobre Nós</a></li>
+                    <li><a href="#">Sistemas</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Suporte ao Cliente</h3>
+                <p>Segunda a Sexta — 08h00 às 17h00<br>Sábados — 09h00 às 13h00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>G. Daniel © 2026 - Todos os Direitos Reservados.</p>
+        </div>
+    </footer>
+
+    <!-- INTERAÇÃO E CONTAGEM ANIMADA -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const topBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 400) topBtn.style.display = 'flex';
+                else topBtn.style.display = 'none';
+            });
+            topBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            const barBtn = document.getElementById('barBtn');
+            const menuList = document.getElementById('menuList');
+            barBtn.addEventListener('click', function() {
+                menuList.classList.toggle('active');
+            });
+
+            // LÓGICA DE CONTAGEM AUTOMÁTICA DOS NÚMEROS A PARTIR DO ZERO
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                counter.innerText = '0';
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const speed = target / 50; 
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + speed);
+                        setTimeout(updateCount, 30);
+                    } else {
+                        counter.innerText = target + (target === 100 ? '%' : '');
+                    }
+                };
+                updateCount();
+            });
+
+            // Modal
+            const modal = document.getElementById('clientModal');
+            document.getElementById('openModal').addEventListener('click', function(e) {
+                e.preventDefault();
+                modal.style.display = 'flex';
+            });
+            document.getElementById('closeModalBtn').addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

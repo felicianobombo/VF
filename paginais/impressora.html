@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J-Daniel | Especialistas em Reparação de Impressoras</title>
+    
+    <!-- Iconografia e Fontes de Alta Qualidade -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --azul-mar: #0A2540;
+            --azul-claro: #639fab;
+            --vermelho-mar: #D9383A;
+            --vermelho-hover: #B82325;
+            --bg-site: #F8FAFC;
+            --card-light: #FFFFFF;
+            --texto-escuro: #1E293B;
+            --texto-claro: #F1F5F9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-site);
+            color: var(--texto-escuro);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* BARRA SUPERIOR E COMPONENTES DO MENU */
+        header {
+            background-color: var(--azul-mar);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            border-bottom: 3px solid var(--vermelho-mar);
+        }
+
+        .logo-text {
+            color: var(--texto-claro);
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .logo-text span {
+            color: var(--vermelho-mar);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--texto-claro);
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--vermelho-mar);
+        }
+
+        /* Dropdown Moderno */
+        .dropdown {
+            position: relative;
+        }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--azul-mar);
+            min-width: 260px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-radius: 6px;
+            padding: 10px 0;
+            border-top: 2px solid var(--vermelho-mar);
+            list-style: none !important;
+            margin: 0;
+        }
+
+        .dropdown:hover .submenu {
+            display: block !important;
+        }
+
+        .submenu li {
+            width: 100%;
+            list-style: none !important;
+        }
+
+        .submenu a {
+            color: var(--texto-claro);
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .submenu a:hover {
+            background-color: rgba(217, 56, 58, 0.1);
+            color: var(--vermelho-mar);
+            padding-left: 25px;
+        }
+
+        .area-restrita {
+            background-color: var(--vermelho-mar);
+            color: var(--texto-claro);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(217, 56, 58, 0.3);
+            white-space: nowrap;
+        }
+
+        .area-restrita:hover {
+            background-color: var(--vermelho-hover);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 28px;
+            color: var(--texto-claro);
+            cursor: pointer;
+        }
+
+        /* TITULO INTERNO DE SEÇÃO */
+        .section-headline {
+            text-align: center;
+            max-width: 800px;
+            margin: 60px auto 40px;
+            padding: 0 20px;
+        }
+
+        .section-headline span {
+            color: var(--vermelho-mar);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+        }
+
+        .section-headline h2 {
+            font-size: 2.5rem;
+            color: var(--azul-mar);
+            margin-top: 10px;
+            font-weight: 800;
+        }
+
+        /* PUBLICIDADE HERO ENCURTADA E AJUSTADA */
+        .promo-hero {
+            background: linear-gradient(135deg, rgba(10, 37, 64, 0.95), rgba(7, 25, 43, 0.98)), url('https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=1920') center/cover no-repeat;
+            padding: 100px 6%;
+            color: var(--texto-claro);
+            text-align: center;
+            position: relative;
+        }
+
+        .badge-premium {
+            background-color: rgba(217, 56, 58, 0.2);
+            border: 1px solid var(--vermelho-mar);
+            color: #FF8A8C;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .promo-hero h1 {
+            font-size: 2.8rem; /* Reduzido e otimizado */
+            font-weight: 800;
+            line-height: 1.3;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        .promo-hero h1 span {
+            color: var(--vermelho-mar);
+        }
+
+        .promo-hero p {
+            font-size: 1.1rem;
+            color: #94A3B8;
+            max-width: 700px;
+            margin: 0 auto 35px;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--vermelho-mar);
+            font-weight: 800;
+            min-width: 110px;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            color: var(--texto-claro);
+            margin-top: 5px;
+        }
+
+        /* CARROSSEL TRIDIMENSIONAL DINÂMICO (ESQUERDA, MEIO, DIREITA) */
+        .carousel-section {
+            padding: 80px 6%;
+            background-color: var(--card-light);
+            overflow: hidden;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            max-width: 1100px;
+            margin: 40px auto 0;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 450px;
+            height: 320px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(7, 25, 43, 0.95));
+            padding: 30px 25px 20px;
+            color: white;
+        }
+
+        .carousel-caption h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .carousel-caption p {
+            font-size: 0.85rem;
+            color: #CBD5E1;
+        }
+
+        /* Estados Dinâmicos para Efeito Lado a Lado */
+        .carousel-slide.left-slide {
+            transform: translateX(-60%) scale(0.8);
+            opacity: 0.6;
+            z-index: 1;
+            pointer-events: auto;
+        }
+
+        .carousel-slide.center-slide {
+            transform: translateX(0) scale(1);
+            opacity: 1;
+            z-index: 3;
+            pointer-events: auto;
+            border: 3px solid var(--vermelho-mar);
+        }
+
+        .carousel-slide.right-slide {
+            transform: translateX(60%) scale(0.8);
+            opacity: 0.6;
+            z-index: 1;
+            pointer-events: auto;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            padding: 0 20px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .carousel-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            background-color: var(--azul-mar);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--vermelho-mar);
+            transform: scale(1.1);
+        }
+
+        /* ESTRUTURA PASSO A PASSO (COMO TRABALHAMOS) */
+        .steps-section {
+            padding: 90px 6%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .steps-timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            position: relative;
+            margin-top: 50px;
+        }
+
+        .step-card {
+            background: var(--card-light);
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            position: relative;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 55px;
+            height: 55px;
+            background-color: var(--vermelho-mar);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            box-shadow: 0 5px 15px rgba(217, 56, 58, 0.3);
+            border: 4px solid var(--bg-site);
+        }
+
+        .step-card i {
+            font-size: 2.2rem;
+            color: var(--azul-mar);
+            margin: 15px 0;
+        }
+
+        .step-card h3 {
+            font-size: 1.15rem;
+            color: var(--azul-mar);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .step-card p {
+            color: #64748B;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* BANNER FINAL WHATSAPP DIRECTO */
+        .whatsapp-banner {
+            background-color: var(--azul-mar);
+            padding: 60px 6%;
+            text-align: center;
+            color: white;
+            border-top: 4px solid var(--vermelho-mar);
+        }
+
+        .whatsapp-banner h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .whatsapp-banner p {
+            color: #94A3B8;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            background-color: #1fc057;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* MODAL DE INTERFACE ADMINISTRATIVA */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 37, 64, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px; right: 20px;
+            font-size: 28px; border: none; background: transparent; cursor: pointer;
+            color: #64748B;
+        }
+
+        /* RODAPÉ DO SITE */
+        footer {
+            background-color: #07192B;
+            color: var(--texto-claro);
+            padding: 60px 6% 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-col h3 {
+            color: var(--texto-claro);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 35px; height: 2px;
+            background-color: var(--vermelho-mar);
+        }
+
+        .footer-col p {
+            color: #94A3B8;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .social-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background-color: var(--azul-mar);
+            color: var(--texto-claro);
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-icon:hover {
+            background-color: var(--azul-claro);
+            transform: translateY(-2px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--vermelho-mar);
+        }
+
+        .newsletter-box {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .newsletter-box input[type="email"] {
+            padding: 10px 14px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 0.85rem;
+            outline: none;
+            width: 100%;
+        }
+
+        .newsletter-box button {
+            padding: 10px;
+            background-color: var(--azul-mar);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-box button:hover {
+            background-color: var(--azul-claro);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            color: #64748B;
+            font-size: 0.85rem;
+        }
+
+        #backToTop {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--vermelho-mar); color: white;
+            width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;
+            border-radius: 6px; cursor: pointer; z-index: 999; display: none;
+            box-shadow: 0 4px 15px rgba(217, 56, 58, 0.4);
+        }
+
+        /* RESPONSIVIDADE COMPLETA */
+        @media (max-width: 1024px) {
+            header { padding: 15px 4%; }
+            .steps-timeline { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+            .promo-hero h1 { font-size: 2.3rem; }
+            .carousel-slide { width: 340px; height: 260px; }
+            .carousel-wrapper { height: 380px; }
+            .footer-grid { gap: 30px; }
+        }
+
+        @media (max-width: 900px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%; left: 0; width: 100%;
+                background-color: var(--azul-mar);
+                padding: 20px; gap: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+                border-top: 2px solid var(--vermelho-mar);
+            }
+            .nav-menu.active { display: flex; }
+            .nav { gap: 20px; }
+            .mobile-menu { display: block; order: 2; }
+            .area-restrita { order: 1; padding: 8px 18px; font-size: 0.85rem; }
+            .dropdown:hover .submenu { display: none !important; }
+            .dropdown.active .submenu {
+                display: block !important;
+                position: relative; top: 0; box-shadow: none; padding-left: 15px;
+                background: rgba(255,255,255,0.02); margin-top: 10px;
+            }
+            .section-headline h2 { font-size: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .footer-col h3::after { left: 50%; transform: translateX(-50%); }
+            .social-container { justify-content: center; }
+            .carousel-slide.left-slide { transform: translateX(-35%) scale(0.75); }
+            .carousel-slide.right-slide { transform: translateX(35%) scale(0.75); }
+        }
+
+        @media (max-width: 600px) {
+            .steps-timeline { grid-template-columns: 1fr; gap: 50px; }
+            .promo-hero h1 { font-size: 1.8rem; }
+            .promo-hero p { font-size: 1rem; }
+            .hero-stats { gap: 30px; }
+            .carousel-slide { width: 280px; height: 220px; }
+            .carousel-slide.left-slide, .carousel-slide.right-slide { display: none; }
+            .carousel-wrapper { height: 280px; }
+            .section-headline h2 { font-size: 1.6rem; }
+        }
+    </style>
+
+    <style id="sitewide-typography-fix">
+        /* ===== PADRONIZAÇÃO GLOBAL DE TIPOGRAFIA E RESPONSIVIDADE (J-DANIEL) ===== */
+        h1 { font-size: clamp(2rem, 4.5vw, 3.2rem) !important; line-height: 1.2 !important; }
+        h2 { font-size: clamp(1.5rem, 3vw, 2.1rem) !important; line-height: 1.3 !important; }
+        h3 { font-size: clamp(1.1rem, 2vw, 1.35rem) !important; line-height: 1.4 !important; }
+        h4 { font-size: 1.05rem !important; }
+        .logo-text { font-size: 1.8rem !important; }
+        .nav-link { font-size: 0.95rem !important; }
+        .area-restrita { font-size: 0.9rem !important; padding: 12px 22px !important; }
+        img { max-width: 100%; height: auto; }
+        @media (max-width: 600px) {
+            h1 { font-size: clamp(1.8rem, 8vw, 2.3rem) !important; }
+            h2 { font-size: clamp(1.35rem, 6vw, 1.7rem) !important; }
+            h3 { font-size: 1.1rem !important; }
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- CABEÇALHO DA PÁGINA -->
+    <header>
+         <div class="logo-text">J-DAN<span>IEL</span></div>
+        <div class="mobile-menu" id="barBtn"><i class="fas fa-bars"></i></div>
+        <div class="nav">
+            <ul class="nav-menu" id="menuList">
+                <li><a href="..\index.html" class="nav-link">Início</a></li>
+                <li><a href="sobre.html" class="nav-link">Sobre Nós</a></li>
+                <li class="dropdown active" id="sistemasDropdown">
+                    <a href="#" class="nav-link" id="dropdownToggle" style="color: var(--vermelho-mar);">Serviços Técnicos <i class="fas fa-chevron-down" style="font-size:0.7rem"></i></a>
+                    <ul class="submenu">
+                        <li><a href="impressora.html">Reparação de Impressoras</a></li>
+                        <li><a href="contadores.html">Contadores de Notas</a></li>
+                        <li><a href="pontos.html">Pontos Biométricos</a></li>
+                        <li><a href="cctv.html">CCTV </a></li>
+                        <li><a href="redes.html">Instalação de Rede</a></li>
+                        <li><a href="ups.html">UPS </a></li>
+                        <li><a href="tv.html">TV, Monitor e LCD</a></li>
+                    </ul>
+                </li>
+                <li><a href="vendas.html" class="nav-link">Vendas e Peças</a></li>
+                <li><a href="contacto.html" class="nav-link">Contactos</a></li>
+            </ul>
+          
+        </div>
+    </header>
+
+    <!-- PUBLICIDADE DE ALTO IMPACTO (HERO ENCURTADO) -->
+    <section class="promo-hero">
+        <div class="badge-premium"><i class="fas fa-star"></i> LÍDER EM ASSISTÊNCIA TÉCNICA</div>
+        <h1>A Sua Impressora Parou? <br>Nós Damos a <span>Solução Imediata!</span></h1>
+        <p>Somos a empresa referência na reparação avançada de equipamentos de impressão. Diagnóstico ágil, precisão técnica e as melhores soluções para o seu negócio.</p>
+        
+        <div class="hero-stats">
+            <div class="stat-item">
+                <!-- Data attributes para controle de contagem no JS -->
+                <h3 class="counter" data-target="1500">0</h3>
+                <p>Equipamentos Reparados</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="100">0</h3>
+                <p>% Peças Originais</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="24">0</h3>
+                <p>Horas Diagnóstico</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DO CARROSSEL DINÂMICO INTERATIVO COM LINKS REAIS -->
+    <section class="carousel-section">
+        <div class="section-headline">
+            <span>Tecnologia em Movimento</span>
+            <h2>Nossa Equipa Técnica em Ação</h2>
+        </div>
+
+        <div class="carousel-wrapper">
+            <div class="carousel-nav">
+                <button class="carousel-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <div class="carousel-container" id="carouselContainer">
+                <!-- Slide 1 -->
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=800" alt="Reparação de Impressora 1">
+                    <div class="carousel-caption">
+                        <h4>Manutenção de Hardware</h4>
+                        <p>Reparação minuciosa de circuitos e componentes eletrónicos.</p>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=800" alt="Reparação de Impressora 2">
+                    <div class="carousel-caption">
+                        <h4>Calibração de Laser e Rolos</h4>
+                        <p>Ajuste de alta precisão nos sistemas de tração de papel e fusores.</p>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1597484211625-22775f5022e1?q=80&w=800" alt="Reparação de Impressora 3">
+                    <div class="carousel-caption">
+                        <h4>Limpeza Mecânica</h4>
+                        <p>Desobstrução e higienização completa dos sistemas internos.</p>
+                    </div>
+                </div>
+                <!-- Slide 4 -->
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=800" alt="Reparação de Impressora 4">
+                    <div class="carousel-caption">
+                        <h4>Controlo de Qualidade Rigoroso</h4>
+                        <p>Testes intensivos de densidade gráfica antes da entrega final.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PASSO A PASSO DA REPARAÇÃO PREMIUM -->
+    <section class="steps-section">
+        <div class="section-headline">
+            <span>Eficiência Comprovada</span>
+            <h2>Como Transformamos Equipamentos Avariados em Novos</h2>
+        </div>
+
+        <div class="steps-timeline">
+            <!-- Passo 1 -->
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <i class="fas fa-clipboard-check"></i>
+                <h3>Análise e Triagem</h3>
+                <p>O equipamento passa por testes eletrónicos iniciais estruturados para mapear falhas físicas e lógicas ocultas.</p>
+            </div>
+            <!-- Passo 2 -->
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <i class="fas fa-soap"></i>
+                <h3>Higienização Técnica</h3>
+                <p>Desmontagem e remoção completa de resíduos acumulados de toner e poeira que desgastam as engrenagens.</p>
+            </div>
+            <!-- Passo 3 -->
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <i class="fas fa-screwdriver-wrench"></i>
+                <h3>Intervenção Cirúrgica</h3>
+                <p>Substituição de peças desgastadas por componentes de alta durabilidade e reparação de placas eletrónicas.</p>
+            </div>
+            <!-- Passo 4 -->
+            <div class="step-card">
+                <div class="step-number">04</div>
+                <i class="fas fa-certificate"></i>
+                <h3>Certificação Final</h3>
+                <p>Impressão de relatórios de diagnóstico e calibração de cores para certificar o padrão ideal de fábrica.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAMADA DIRETA AO SUPORTE WHATSAPP COM CAMPO PARA O SEU LINK -->
+    <section class="whatsapp-banner">
+        <h2>Precisa da Melhor Reparação Agora?</h2>
+        <p>A nossa equipa está pronta para solucionar o seu problema com agilidade corporativa máxima.</p>
+        <!-- INSIRA O SEU LINK DO WHATSAPP ABAIXO NO COMPONENTES "href" -->
+        <a href="https://wa.me/2449XXXXXXXX?text=Olá!%20Gostaria%20de%20solicitar%20suporte%20para%20uma%20impressora." target="_blank" class="btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> Falar com o Técnico Especialista
+        </a>
+    </section>
+
+    <!-- BOTÃO FLUTUANTE PARA SUBIR -->
+    <div id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+    <!-- MODAL DE INTERFACE ADMINISTRATIVA -->
+    <div id="clientModal" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+            <div id="loginFormSection">
+                <h2 style="color: var(--azul-mar); margin-bottom: 10px; font-weight:700;">ÁREA RESTRITA</h2>
+                <p style="color:#64748B; font-size: 0.85rem; margin-bottom:25px;">Introduza o código administrativo para gerir o portal.</p>
+                <form id="restrictedCodeForm">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display:block; font-size:0.85rem; margin-bottom:5px; font-weight:500;">Código de Acesso</label>
+                        <input type="password" id="accessCodeInput" placeholder="••••••••" style="width:100%; padding:12px; border:1px solid #CBD5E1; border-radius:4px;" required>
+                        <span id="loginErrorMsg" style="color: var(--vermelho-mar); font-size: 0.8rem; display: none; margin-top: 5px;">Código incorreto! Tente novamente.</span>
+                    </div>
+                    <button type="submit" style="width:100%; background-color: var(--vermelho-mar); color: white; padding: 12px; border:none; border-radius:6px; font-weight:600; cursor:pointer;">Autenticar Portal</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- RODAPÉ CORPORATIVO IDENTIDADE J-DANIEL -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 style="color:white">J-Daniel</h3>
+                <p style="margin-top: 15px;">Líderes no desenvolvimento de soluções corporativas, infraestruturas de redes estruturadas, segurança eletrónica e gestão de energia</p>
+                <div class="social-container">
+                    <a href="#" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Links Úteis</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="#">Sobre Nós</a></li>
+                    <li><a href="#">Sistemas</a></li>
+                    <li><a href="#">Planos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Suporte ao Cliente</h3>
+                <p>Segunda a Sexta — 08h00 às 17h00<br>Sábados — 09h00 às 13h00</p>
+                <div class="newsletter-box">
+                    <input type="email" placeholder="Introduza o seu e-mail" required>
+                    <button type="button">Subscrever</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>G. Daniel © 2026 - Todos os Direitos Reservados.</p>
+        </div>
+    </footer>
+
+    <!-- LOGICA ADAPTADA -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Botão voltar ao topo
+            const topBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 400) topBtn.style.display = 'flex';
+                else topBtn.style.display = 'none';
+            });
+            topBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Controle do Menu Hamburguer Mobile
+            const barBtn = document.getElementById('barBtn');
+            const menuList = document.getElementById('menuList');
+            barBtn.addEventListener('click', function() {
+                menuList.classList.toggle('active');
+            });
+
+            // LÓGICA DO CARROSSEL DE TROCA (LEFT, CENTER, RIGHT)
+            const slides = document.querySelectorAll('.carousel-slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            let currentIndex = 0;
+
+            function updateCarousel() {
+                slides.forEach((slide) => {
+                    slide.className = 'carousel-slide';
+                });
+
+                const totalSlides = slides.length;
+                const centerIndex = currentIndex;
+                const leftIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                const rightIndex = (currentIndex + 1) % totalSlides;
+
+                slides[leftIndex].classList.add('left-slide');
+                slides[centerIndex].classList.add('center-slide');
+                slides[rightIndex].classList.add('right-slide');
+            }
+
+            nextBtn.addEventListener('click', function() {
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateCarousel();
+            });
+
+            prevBtn.addEventListener('click', function() {
+                currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+                updateCarousel();
+            });
+
+            updateCarousel();
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateCarousel();
+            }, 5000);
+
+            // LÓGICA DE CONTAGEM AUTOMÁTICA DOS NÚMEROS (A PARTIR DO 0)
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                counter.innerText = '0';
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    
+                    // Velocidade dinâmica baseada no alvo
+                    const speed = target / 60; 
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + speed);
+                        setTimeout(updateCount, 25);
+                    } else {
+                        counter.innerText = target + (target === 100 ? '%' : target === 24 ? 'h' : '+');
+                    }
+                };
+                updateCount();
+            });
+
+            // Comportamento do Modal Administrativo
+            const modal = document.getElementById('clientModal');
+            const openBtn = document.getElementById('openModal');
+            const closeBtn = document.getElementById('closeModalBtn');
+            const restrictedCodeForm = document.getElementById('restrictedCodeForm');
+            const accessCodeInput = document.getElementById('accessCodeInput');
+            const loginErrorMsg = document.getElementById('loginErrorMsg');
+
+            openBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                modal.style.display = 'flex';
+            });
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+                loginErrorMsg.style.display = 'none';
+            });
+
+            restrictedCodeForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (accessCodeInput.value === 'feliciano.bombo.23') {
+                    loginErrorMsg.style.display = 'none';
+                    alert('Autenticado com sucesso!');
+                    modal.style.display = 'none';
+                    accessCodeInput.value = '';
+                } else {
+                    loginErrorMsg.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

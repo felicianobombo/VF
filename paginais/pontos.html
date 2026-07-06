@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J-Daniel | Especialistas em Pontos Biométricos</title>
+    
+    <!-- Iconografia e Fontes de Alta Qualidade -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --azul-mar: #0A2540;
+            --azul-claro: #639fab;
+            --vermelho-mar: #D9383A;
+            --vermelho-hover: #B82325;
+            --bg-site: #F8FAFC;
+            --card-light: #FFFFFF;
+            --texto-escuro: #1E293B;
+            --texto-claro: #F1F5F9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-site);
+            color: var(--texto-escuro);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* BARRA SUPERIOR E COMPONENTES DO MENU (IDÊNTICO) */
+        header {
+            background-color: var(--azul-mar);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            border-bottom: 3px solid var(--vermelho-mar);
+        }
+
+        .logo-text {
+            color: var(--texto-claro);
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .logo-text span {
+            color: var(--vermelho-mar);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--texto-claro);
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--vermelho-mar);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--azul-mar);
+            min-width: 260px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-radius: 6px;
+            padding: 10px 0;
+            border-top: 2px solid var(--vermelho-mar);
+            list-style: none !important;
+            margin: 0;
+        }
+
+        .dropdown:hover .submenu {
+            display: block !important;
+        }
+
+        .submenu li {
+            width: 100%;
+            list-style: none !important;
+        }
+
+        .submenu a {
+            color: var(--texto-claro);
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .submenu a:hover {
+            background-color: rgba(217, 56, 58, 0.1);
+            color: var(--vermelho-mar);
+            padding-left: 25px;
+        }
+
+        .area-restrita {
+            background-color: var(--vermelho-mar);
+            color: var(--texto-claro);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(217, 56, 58, 0.3);
+            white-space: nowrap;
+        }
+
+        .area-restrita:hover {
+            background-color: var(--vermelho-hover);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 28px;
+            color: var(--texto-claro);
+            cursor: pointer;
+        }
+
+        /* TITULO INTERNO DE SEÇÃO */
+        .section-headline {
+            text-align: center;
+            max-width: 800px;
+            margin: 60px auto 40px;
+            padding: 0 20px;
+        }
+
+        .section-headline span {
+            color: var(--vermelho-mar);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+        }
+
+        .section-headline h2 {
+            font-size: 2.5rem;
+            color: var(--azul-mar);
+            margin-top: 10px;
+            font-weight: 800;
+        }
+
+        /* TOPO HERO ENCURTADO (IDÊNTICO) */
+        .promo-hero {
+            background: linear-gradient(135deg, rgba(10, 37, 64, 0.95), rgba(7, 25, 43, 0.98)), url('https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=1920') center/cover no-repeat;
+            padding: 100px 6%;
+            color: var(--texto-claro);
+            text-align: center;
+            position: relative;
+        }
+
+        .badge-premium {
+            background-color: rgba(217, 56, 58, 0.2);
+            border: 1px solid var(--vermelho-mar);
+            color: #FF8A8C;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .promo-hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.3;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        .promo-hero h1 span {
+            color: var(--vermelho-mar);
+        }
+
+        .promo-hero p {
+            font-size: 1.1rem;
+            color: #94A3B8;
+            max-width: 700px;
+            margin: 0 auto 35px;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--vermelho-mar);
+            font-weight: 800;
+            min-width: 110px;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            color: var(--texto-claro);
+            margin-top: 5px;
+        }
+
+        /* --- SEÇÃO BRANCA: TIPOS DE SUPORTE EM TERMINAIS BIOMÉTRICOS --- */
+        .biometric-section {
+            padding: 80px 6%;
+            background-color: var(--card-light);
+        }
+
+        .biometric-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .biometric-card {
+            background: var(--bg-site);
+            border-top: 4px solid var(--azul-mar);
+            padding: 35px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+            text-align: center;
+        }
+
+        .biometric-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--vermelho-mar);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        }
+
+        .biometric-card .icon-box {
+            width: 70px;
+            height: 70px;
+            background: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--vermelho-mar);
+            font-size: 1.8rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .biometric-card:hover .icon-box {
+            background-color: var(--vermelho-mar);
+            color: white;
+        }
+
+        .biometric-card h3 {
+            font-size: 1.3rem;
+            color: var(--azul-mar);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .biometric-card p {
+            font-size: 0.9rem;
+            color: #64748B;
+            line-height: 1.6;
+        }
+
+        /* --- SEÇÃO AZUL DE TRANSIÇÃO (ENTRE O BRANCO E O WHATSAPP) --- */
+        .integration-section {
+            padding: 90px 6%;
+            background-color: var(--azul-mar);
+            color: white;
+        }
+
+        .integration-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .integration-content h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .integration-content h2 span {
+            color: var(--vermelho-mar);
+        }
+
+        .integration-content p {
+            color: #94A3B8;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .integration-features {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .int-feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .int-feature-item i {
+            color: var(--vermelho-mar);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        .int-feature-item h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--texto-claro);
+        }
+
+        .int-feature-item p {
+            font-size: 0.88rem;
+            color: #94A3B8;
+            margin-top: 2px;
+            margin-bottom: 0;
+        }
+
+        .integration-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* BANNER FINAL WHATSAPP (IDÊNTICO) */
+        .whatsapp-banner {
+            background-color: #FFFFFF;
+            padding: 80px 6%;
+            text-align: center;
+            color: var(--texto-escuro);
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .whatsapp-banner h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--azul-mar);
+        }
+
+        .whatsapp-banner p {
+            color: #64748B;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            background-color: #1fc057;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* MODAL DE INTERFACE ADMINISTRATIVA (IDÊNTICO) */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 37, 64, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px; right: 20px;
+            font-size: 28px; border: none; background: transparent; cursor: pointer;
+            color: #64748B;
+        }
+
+        /* RODAPÉ DO SITE (IDÊNTICO) */
+        footer {
+            background-color: #07192B;
+            color: var(--texto-claro);
+            padding: 60px 6% 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-col h3 {
+            color: var(--texto-claro);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 35px; height: 2px;
+            background-color: var(--vermelho-mar);
+        }
+
+        .footer-col p {
+            color: #94A3B8;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .social-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background-color: var(--azul-mar);
+            color: var(--texto-claro);
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-icon:hover {
+            background-color: var(--azul-claro);
+            transform: translateY(-2px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--vermelho-mar);
+        }
+
+        .newsletter-box {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .newsletter-box input[type="email"] {
+            padding: 10px 14px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 0.85rem;
+            outline: none;
+            width: 100%;
+        }
+
+        .newsletter-box button {
+            padding: 10px;
+            background-color: var(--azul-mar);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-box button:hover {
+            background-color: var(--azul-claro);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            color: #64748B;
+            font-size: 0.85rem;
+        }
+
+        #backToTop {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--vermelho-mar); color: white;
+            width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;
+            border-radius: 6px; cursor: pointer; z-index: 999; display: none;
+            box-shadow: 0 4px 15px rgba(217, 56, 58, 0.4);
+        }
+
+        /* RESPONSIVIDADE COMPLETA */
+        @media (max-width: 1024px) {
+            header { padding: 15px 4%; }
+            .biometric-grid { grid-template-columns: repeat(2, 1fr); }
+            .integration-container { grid-template-columns: 1fr; }
+            .promo-hero h1 { font-size: 2.3rem; }
+            .footer-grid { gap: 30px; }
+        }
+
+        @media (max-width: 900px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%; left: 0; width: 100%;
+                background-color: var(--azul-mar);
+                padding: 20px; gap: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+                border-top: 2px solid var(--vermelho-mar);
+            }
+            .nav-menu.active { display: flex; }
+            .mobile-menu { display: block; order: 2; }
+            .area-restrita { order: 1; padding: 8px 18px; font-size: 0.85rem; }
+            .dropdown:hover .submenu { display: none !important; }
+            .dropdown.active .submenu {
+                display: block !important;
+                position: relative; top: 0; box-shadow: none; padding-left: 15px;
+                background: rgba(255,255,255,0.02); margin-top: 10px;
+            }
+            .section-headline h2 { font-size: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .footer-col h3::after { left: 50%; transform: translateX(-50%); }
+            .social-container { justify-content: center; }
+        }
+
+        @media (max-width: 600px) {
+            .biometric-grid { grid-template-columns: 1fr; }
+            .promo-hero h1 { font-size: 1.8rem; }
+            .promo-hero p { font-size: 1rem; }
+            .hero-stats { gap: 30px; }
+            .section-headline h2 { font-size: 1.6rem; }
+        }
+    </style>
+
+    <style id="sitewide-typography-fix">
+        /* ===== PADRONIZAÇÃO GLOBAL DE TIPOGRAFIA E RESPONSIVIDADE (J-DANIEL) ===== */
+        h1 { font-size: clamp(2rem, 4.5vw, 3.2rem) !important; line-height: 1.2 !important; }
+        h2 { font-size: clamp(1.5rem, 3vw, 2.1rem) !important; line-height: 1.3 !important; }
+        h3 { font-size: clamp(1.1rem, 2vw, 1.35rem) !important; line-height: 1.4 !important; }
+        h4 { font-size: 1.05rem !important; }
+        .logo-text { font-size: 1.8rem !important; }
+        .nav-link { font-size: 0.95rem !important; }
+        .area-restrita { font-size: 0.9rem !important; padding: 12px 22px !important; }
+        img { max-width: 100%; height: auto; }
+        @media (max-width: 600px) {
+            h1 { font-size: clamp(1.8rem, 8vw, 2.3rem) !important; }
+            h2 { font-size: clamp(1.35rem, 6vw, 1.7rem) !important; }
+            h3 { font-size: 1.1rem !important; }
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- CABEÇALHO DA PÁGINA (IDÊNTICO) -->
+    <header>
+         <div class="logo-text">J-DAN<span>IEL</span></div>
+        <div class="mobile-menu" id="barBtn"><i class="fas fa-bars"></i></div>
+        <div class="nav">
+            <ul class="nav-menu" id="menuList">
+                <li><a href="..\index.html" class="nav-link">Início</a></li>
+                <li><a href="sobre.html" class="nav-link">Sobre Nós</a></li>
+                <li class="dropdown active">
+                    <a href="#" class="nav-link" style="color: var(--vermelho-mar);">Serviços Técnicos <i class="fas fa-chevron-down" style="font-size:0.7rem"></i></a>
+                    <ul class="submenu">
+                        <li><a href="impressora.html">Reparação de Impressoras</a></li>
+                        <li><a href="contadores.html">Contadores de Notas</a></li>
+                        <li><a href="pontos.html" style="color: var(--vermelho-mar);">Pontos Biométricos</a></li>
+                        <li><a href="cctv.html">CCTV </a></li>
+                        <li><a href="redes.html">Instalação de Rede</a></li>
+                        <li><a href="ups.html">UPS </a></li>
+                        <li><a href="tv.html">TV, Monitor e LCD</a></li>
+                    </ul>
+                </li>
+                <li><a href="vendas.html" class="nav-link">Vendas e Peças</a></li>
+                <li><a href="contacto.html" class="nav-link">Contactos</a></li>
+            </ul>
+          
+        </div>
+    </header>
+
+    <!-- TOPO HERO (ESTRUTURA PRESERVADA) -->
+    <section class="promo-hero">
+        <div class="badge-premium"><i class="fas fa-fingerprint"></i> SEGURANÇA E ASSIDUIDADE</div>
+        <h1>Controlo Total de Assiduidade <br>Sem Falhas de <span>Comunicação!</span></h1>
+        <p>Instalação, configuração e manutenção avançada de relógios de ponto mecânicos e biométricos para empresas de qualquer dimensão.</p>
+        
+        <div class="hero-stats">
+            <div class="stat-item">
+                <h3 class="counter" data-target="420">0</h3>
+                <p>Terminais Instalados</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="100">0</h3>
+                <p>% Fraude Reduzida</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="24">0</h3>
+                <p>Meses Garantia</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 1 (BRANCA): TIPOS DE SUPORTE EM TERMINAIS BIOMÉTRICOS -->
+    <section class="biometric-section">
+        <div class="section-headline">
+            <span>Especialidades</span>
+            <h2>Sistemas de Ponto Que Suportamos</h2>
+        </div>
+
+        <div class="biometric-grid">
+            <div class="biometric-card">
+                <div class="icon-box"><i class="fas fa-fingerprint"></i></div>
+                <h3>Impressão Digital</h3>
+                <p>Calibração de prismas leitores e substituição de sensores ópticos desgastados pelo uso diário dos colaboradores.</p>
+            </div>
+            <div class="biometric-card">
+                <div class="icon-box"><i class="fas fa-user-shield"></i></div>
+                <h3>Reconhecimento Facial</h3>
+                <p>Ajuste de câmaras infravermelhas e sensores de profundidade para garantir marcações instantâneas mesmo com baixa luz.</p>
+            </div>
+            <div class="biometric-card">
+                <div class="icon-box"><i class="fas fa-id-card"></i></div>
+                <h3>Proximidade RFID</h3>
+                <p>Configuração e substituição de antenas internas de leitura para cartões de proximidade e tags corporativas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 2 (AZUL): SEÇÃO DE INTEGRAÇÃO COM ERP (NO MEIO) -->
+    <section class="integration-section">
+        <div class="integration-container">
+            <div class="integration-content">
+                <h2>Integração Direta com o seu <span>Software de Gestão</span></h2>
+                <p>Não basta o terminal registar o ponto; os dados precisam de chegar aos Recursos Humanos sem erros humanos. Sincronizamos os seus relógios de ponto com as principais plataformas do mercado.</p>
+                
+                <div class="integration-features">
+                    <div class="int-feature-item">
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <h4>Sincronização em Tempo Real</h4>
+                            <p>As picadas de ponto aparecem automaticamente no painel administrativo de RH.</p>
+                        </div>
+                    </div>
+                    <div class="int-feature-item">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <div>
+                            <h4>Cálculo Automatizado de Horas</h4>
+                            <p>Processamento direto de horas extras, atrasos e faltas justificadas para folhas de salário.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="integration-image">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600" alt="Dashboard de Integração">
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAMADA DIRETA AO SUPORTE WHATSAPP (AGORA COM FUNDO BRANCO PARA DAR O RESPIRO) -->
+    <section class="whatsapp-banner">
+        <h2>Evite Falhas no Processamento de Salários</h2>
+        <p>Garanta que o relógio de ponto da sua empresa funciona sem falhas de rede. Fale agora mesmo com um técnico.</p>
+        <a href="https://wa.me/2449XXXXXXXX?text=Olá!%20Gostaria%20de%20solicitar%20suporte%20técnico%20para%20terminais%20de%20ponto%20biométricos." target="_blank" class="btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> Solicitar Técnico Agora
+        </a>
+    </section>
+
+    <!-- BOTÃO FLUTUANTE PARA SUBIR (IDÊNTICO) -->
+    <div id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+    <!-- MODAL DE INTERFACE ADMINISTRATIVA (IDÊNTICO) -->
+    <div id="clientModal" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+            <div id="loginFormSection">
+                <h2 style="color: var(--azul-mar); margin-bottom: 10px; font-weight:700;">ÁREA RESTRITA</h2>
+                <p style="color:#64748B; font-size: 0.85rem; margin-bottom:25px;">Introduza o código administrativo para gerir o portal.</p>
+                <form id="restrictedCodeForm">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display:block; font-size:0.85rem; margin-bottom:5px; font-weight:500;">Código de Acesso</label>
+                        <input type="password" id="accessCodeInput" placeholder="••••••••" style="width:100%; padding:12px; border:1px solid #CBD5E1; border-radius:4px;" required>
+                        <span id="loginErrorMsg" style="color: var(--vermelho-mar); font-size: 0.8rem; display: none; margin-top: 5px;">Código incorreto! Tente novamente.</span>
+                    </div>
+                    <button type="submit" style="width:100%; background-color: var(--vermelho-mar); color: white; padding: 12px; border:none; border-radius:6px; font-weight:600; cursor:pointer;">Autenticar Portal</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- RODAPÉ CORPORATIVO IDENTIDADE J-DANIEL (IDÊNTICO) -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 style="color:white">G. Daniel</h3>
+                <p style="margin-top: 15px;">Líderes no desenvolvimento de soluções corporativas, infraestruturas de redes estruturadas, segurança eletrónica e gestão de energia</p>
+                <div class="social-container">
+                    <a href="#" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Links Úteis</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="#">Sobre Nós</a></li>
+                    <li><a href="#">Sistemas</a></li>
+                    <li><a href="#">Planos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Suporte ao Cliente</h3>
+                <p>Segunda a Sexta — 08h00 às 17h00<br>Sábados — 09h00 às 13h00</p>
+                <div class="newsletter-box">
+                    <input type="email" placeholder="Introduza o seu e-mail" required>
+                    <button type="button">Subscrever</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>G. Daniel © 2026 - Todos os Direitos Reservados.</p>
+        </div>
+    </footer>
+
+    <!-- LÓGICA DE INTERAÇÃO (IDÊNTICA) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Botão voltar ao topo
+            const topBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 400) topBtn.style.display = 'flex';
+                else topBtn.style.display = 'none';
+            });
+            topBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Controle do Menu Hamburguer Mobile
+            const barBtn = document.getElementById('barBtn');
+            const menuList = document.getElementById('menuList');
+            barBtn.addEventListener('click', function() {
+                menuList.classList.toggle('active');
+            });
+
+            // LÓGICA DE CONTAGEM AUTOMÁTICA DOS NÚMEROS
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                counter.innerText = '0';
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    
+                    const speed = target / 60; 
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + speed);
+                        setTimeout(updateCount, 25);
+                    } else {
+                        counter.innerText = target + (target === 100 ? '%' : '');
+                    }
+                };
+                updateCount();
+            });
+
+            // Comportamento do Modal Administrativo
+            const modal = document.getElementById('clientModal');
+            const openBtn = document.getElementById('openModal');
+            const closeBtn = document.getElementById('closeModalBtn');
+            const restrictedCodeForm = document.getElementById('restrictedCodeForm');
+            const accessCodeInput = document.getElementById('accessCodeInput');
+            const loginErrorMsg = document.getElementById('loginErrorMsg');
+
+            openBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                modal.style.display = 'flex';
+            });
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+                loginErrorMsg.style.display = 'none';
+            });
+
+            restrictedCodeForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (accessCodeInput.value === 'feliciano.bombo.23') {
+                    loginErrorMsg.style.display = 'none';
+                    alert('Autenticado com sucesso!');
+                    modal.style.display = 'none';
+                    accessCodeInput.value = '';
+                } else {
+                    loginErrorMsg.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
